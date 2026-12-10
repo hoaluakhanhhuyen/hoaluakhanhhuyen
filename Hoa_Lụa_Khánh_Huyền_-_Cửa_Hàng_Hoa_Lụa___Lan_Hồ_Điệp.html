@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoa Lụa Khánh Huyền | Hoa Lụa Cao Cấp & Lan Hồ Điệp</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro & Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF9F7',
+            blush: '#FCE8EC',
+            beige: '#F5E6DF',
+            roseaccent: '#D87A8A',
+            rosedark: '#B85B6B',
+            cocoa: '#4A3538',
+            cocoalight: '#7A6064',
+          },
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FFF9F7;
+      color: #4A3538;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF9F7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #E8C5CC;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D87A8A;
+    }
+
+    /* Soft floral pattern overlay */
+    .floral-bg {
+      background-image: radial-gradient(#F3D5DC 0.75px, transparent 0.75px);
+      background-size: 20px 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blush selection:text-rosedark">
+
+  <!-- Decorative Top Floral Line-Art Banner -->
+  <div class="bg-gradient-to-r from-[#FCE8EC] via-[#F8DFDF] to-[#F5E6DF] border-b border-[#EED3D8] text-cocoa text-xs sm:text-sm py-2 px-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-roseaccent animate-pulse"></span>
+        <span>Chuyên sỉ & lẻ Hoa Lụa Nghệ Thuật • Lan Hồ Điệp • Phụ Kiện Hoa</span>
+      </div>
+      <div class="flex items-center gap-3 text-xs">
+        <a href="tel:0988136346" class="hover:text-rosedark font-semibold flex items-center gap-1">
+          <span>📞 0988.136.346</span>
+        </a>
+        <span class="text-[#D9B6BD]">|</span>
+        <button onclick="copyBankAccount()" class="hover:text-rosedark font-medium flex items-center gap-1 underline decoration-dotted">
+          <span>🏦 BIDV: 8854133409</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="sticky top-0 z-30 bg-[#FFF9F7]/95 backdrop-blur-md border-b border-[#F1DCE0] shadow-xs">
+    <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 relative">
+      <!-- Subtle Floral SVG Line Art Left -->
+      <svg class="hidden md:block absolute left-2 top-1 w-16 h-16 text-roseaccent/25 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M15,85 C25,55 45,35 80,20" stroke-linecap="round"/>
+        <path d="M42,48 C32,35 42,20 55,28 C62,18 76,26 68,38 C80,42 74,56 60,52 C56,64 40,60 42,48 Z"/>
+        <path d="M28,66 C18,62 16,50 26,48 C30,54 30,62 28,66 Z"/>
+        <path d="M52,36 C56,28 66,30 64,38"/>
+      </svg>
+
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Brand Logo & Name -->
+        <div class="flex items-center justify-between">
+          <div onclick="switchTab('albums')" class="cursor-pointer flex items-center gap-3 group">
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#FCE8EC] to-[#F5E6DF] border border-[#EBC7CE] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+              <!-- Orchid & Rose Line Art Icon -->
+              <svg class="w-7 h-7 text-rosedark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M32 54V28" stroke-linecap="round"/>
+                <path d="M32 42C24 42 18 37 18 31C24 31 29 35 32 42Z" stroke-linejoin="round"/>
+                <path d="M32 37C40 37 46 32 46 26C40 26 35 30 32 37Z" stroke-linejoin="round"/>
+                <path d="M32 28C23 28 19 20 24 14C28 11 32 15 32 19C32 15 36 11 40 14C45 20 41 28 32 28Z" stroke-linejoin="round"/>
+                <circle cx="32" cy="21" r="2.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-cocoa leading-none">
+                Hoa Lụa Khánh Huyền
+              </h1>
+              <p class="text-[11px] sm:text-xs text-cocoalight mt-1 tracking-wide">
+                Tinh tế từng cánh hoa • Sỉ & Lẻ toàn quốc
+              </p>
+            </div>
+          </div>
+
+          <!-- Mobile Admin Button -->
+          <div class="md:hidden">
+            <button id="mobileAuthBtn" onclick="handleAuthButtonClick()" class="px-3 py-2 rounded-xl text-xs font-semibold bg-blush text-rosedark border border-[#EBC4CC] hover:bg-roseaccent hover:text-white transition-colors flex items-center gap-1.5">
+              <span id="mobileAuthIcon">🔐</span>
+              <span id="mobileAuthText">Chủ Shop</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Tabs + Desktop Auth -->
+        <div class="flex items-center justify-between md:justify-end gap-2 sm:gap-3">
+          <nav class="flex items-center bg-[#F5E6DF]/70 p-1 rounded-2xl border border-[#EAD4CC] w-full md:w-auto">
+            <button id="tabAlbumsBtn" onclick="switchTab('albums')" class="flex-1 md:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-rosedark shadow-xs">
+              <span>🌸</span>
+              <span>1. Album Phân Loại</span>
+            </button>
+            <button id="tabFeedBtn" onclick="switchTab('feed')" class="flex-1 md:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-cocoalight hover:text-cocoa">
+              <span>🗓️</span>
+              <span>2. Tất Cả Bài Đăng</span>
+            </button>
+          </nav>
+
+          <!-- Desktop Admin Button -->
+          <button id="desktopAuthBtn" onclick="handleAuthButtonClick()" class="hidden md:flex px-4 py-2.5 rounded-xl text-xs font-semibold bg-blush text-rosedark border border-[#EBC4CC] hover:bg-roseaccent hover:text-white transition-all items-center gap-1.5 shadow-2xs">
+            <span id="desktopAuthIcon">🔐</span>
+            <span id="desktopAuthText">Chủ Shop Đăng Nhập</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7">
+
+    <!-- Wholesale Policy & Bank Info Accordion Card (Always accessible, collapsible) -->
+    <section class="mb-6 bg-gradient-to-r from-[#FCE8EC]/80 via-[#FFF4F2] to-[#F5E6DF]/80 border border-[#EED3D8] rounded-3xl p-4 sm:p-5 shadow-2xs relative overflow-hidden">
+      <!-- Corner Floral Line-art -->
+      <svg class="absolute -right-4 -bottom-4 w-28 h-28 text-roseaccent/15 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="50" cy="50" r="10"/>
+        <path d="M50 40 C42 22 58 22 50 40 Z"/>
+        <path d="M50 60 C42 78 58 78 50 60 Z"/>
+        <path d="M40 50 C22 42 22 58 40 50 Z"/>
+        <path d="M60 50 C78 42 78 58 60 50 Z"/>
+        <path d="M43 43 C28 28 38 20 43 43 Z"/>
+        <path d="M57 57 C72 72 62 80 57 57 Z"/>
+        <path d="M57 43 C72 28 80 38 57 43 Z"/>
+        <path d="M43 57 C28 72 20 62 43 57 Z"/>
+      </svg>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-white/90 border border-[#EBC7CE] flex items-center justify-center text-base">📋</span>
+          <div>
+            <h2 class="font-bold text-sm sm:text-base text-cocoa">Quy Định Lấy Sỉ & Thông Tin Chuyển Khoản</h2>
+            <p class="text-xs text-cocoalight">Áp dụng cho khách sỉ & lẻ tại Hoa Lụa Khánh Huyền</p>
+          </div>
+        </div>
+        <button onclick="togglePolicyBox()" id="policyToggleBtn" class="px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-rosedark text-xs font-semibold border border-[#EBC7CE] transition-colors">
+          Thu gọn ▲
+        </button>
+      </div>
+
+      <div id="policyContent" class="mt-4 pt-3.5 border-t border-[#EED3D8]/80 grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+        <!-- Rule 1 -->
+        <div class="bg-white/75 rounded-2xl p-3.5 border border-[#F2DCE0]">
+          <div class="font-bold text-rosedark mb-1 flex items-center gap-1.5">
+            <span>🌷</span>
+            <span>Quy tắc lấy sỉ Hoa Lụa</span>
+          </div>
+          <p class="text-cocoa leading-relaxed">
+            Trừ các <strong>mẫu lẻ</strong> hoặc <strong>mã cắt mẫu</strong> có thể lấy lẻ từ <strong>1 cành, bông / loại</strong>. Còn lại quy tắc lấy sỉ chung là từ <strong>5 cành, bông / 1 loại</strong> hoa lụa.
+          </p>
+        </div>
+
+        <!-- Rule 2 -->
+        <div class="bg-white/75 rounded-2xl p-3.5 border border-[#F2DCE0]">
+          <div class="font-bold text-rosedark mb-1 flex items-center gap-1.5">
+            <span>🦋</span>
+            <span>Quy định Hoa Lan Hồ Điệp</span>
+          </div>
+          <p class="text-cocoa leading-relaxed">
+            Dưới <strong>50 cành</strong> tính giá lẻ. Từ <strong>50 cành trở lên</strong> tính giá sỉ — <em>lấy càng nhiều giá càng rẻ</em>.
+          </p>
+        </div>
+
+        <!-- Bank & Contact -->
+        <div class="bg-white/85 rounded-2xl p-3.5 border border-[#EBC7CE] flex flex-col justify-between">
+          <div>
+            <div class="font-bold text-cocoa mb-1 flex items-center gap-1.5">
+              <span>🏦</span>
+              <span>Tài khoản ngân hàng & Chốt đơn</span>
+            </div>
+            <div class="flex items-center justify-between bg-[#FFF9F7] px-3 py-2 rounded-xl border border-[#F0D6DC] mt-1.5">
+              <div>
+                <div class="text-[11px] text-cocoalight">Ngân hàng BIDV</div>
+                <div class="font-bold text-rosedark text-sm tracking-wider">8854133409</div>
+              </div>
+              <button onclick="copyBankAccount()" class="px-2.5 py-1.5 rounded-lg bg-blush hover:bg-roseaccent hover:text-white text-rosedark text-xs font-semibold transition-colors">
+                Sao chép
+              </button>
+            </div>
+          </div>
+          <div class="mt-2.5 flex items-center justify-between text-xs">
+            <span class="text-cocoalight">Zalo / Hotline:</span>
+            <a href="https://zalo.me/0988136346" target="_blank" rel="noopener" class="font-bold text-rosedark hover:underline">
+              0988.136.346 ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN COMPOSER BOX (ONLY VISIBLE WHEN LOGGED IN AS OWNER) -->
+    <section id="adminComposerSection" class="hidden mb-7 animate-fade">
+      <div class="bg-white border-2 border-roseaccent/40 rounded-3xl p-4 sm:p-6 shadow-md">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#F3E1E5]">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-blush text-rosedark flex items-center justify-center font-bold text-base">
+              ✍️
+            </div>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg text-cocoa" id="composerTitle">Đăng Bài Sản Phẩm Mới</h3>
+              <p class="text-xs text-cocoalight">Đăng ảnh (1–30 ảnh), nhập giá tiền & caption bán hàng</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="hidden sm:inline-flex items-center gap-1 text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200 font-medium">
+              ● Đang đăng nhập: caokahuien00@gmail.com
+            </span>
+            <button onclick="logoutOwner()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors">
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+
+        <form id="postForm" onsubmit="handlePostSubmit(event)" class="space-y-4">
+          <input type="hidden" id="editingPostId" value="" />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Category Selector -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-cocoalight mb-1.5">
+                1. Chọn Mục Hoa (Album) <span class="text-roseaccent">*</span>
+              </label>
+              <select id="postCategory" required class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FFF9F7] border border-[#E8CFD4] text-cocoa text-sm font-medium focus:outline-none focus:border-roseaccent">
+                <option value="Hoa Lan Hồ Điệp">1. Hoa Lan Hồ Điệp</option>
+                <option value="Hoa Lụa Các Loại">2. Hoa Lụa Các Loại</option>
+                <option value="Hoa , Lá Set Theo Tone Đám Cưới">3. Hoa , Lá Set Theo Tone Đám Cưới</option>
+                <option value="Hoá , Lá Lên Bó">4. Hoá , Lá Lên Bó</option>
+                <option value="Hoa , Lá , Cành Lên Chậu , Giỏ , Bình">5. Hoa , Lá , Cành Lên Chậu , Giỏ , Bình</option>
+                <option value="Các Loại Lá Điểm">6. Các Loại Lá Điểm</option>
+              </select>
+            </div>
+
+            <!-- Price Input -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-cocoalight mb-1.5">
+                2. Giá Tiền Sản Phẩm <span class="text-roseaccent">*</span>
+              </label>
+              <input type="text" id="postPrice" required placeholder="VD: 35.000đ / cành hoặc 150.000đ / bó..." class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FFF9F7] border border-[#E8CFD4] text-cocoa text-sm font-semibold focus:outline-none focus:border-roseaccent" />
+            </div>
+          </div>
+
+          <!-- Caption Input -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-cocoalight mb-1.5">
+              3. Caption Mô Tả Sản Phẩm <span class="text-roseaccent">*</span>
+            </label>
+            <textarea id="postCaption" rows="4" required placeholder="Nhập mô tả mẫu hoa, màu sắc, chiều cao cành, quy cách đóng gói..." class="w-full px-3.5 py-3 rounded-2xl bg-[#FFF9F7] border border-[#E8CFD4] text-cocoa text-sm leading-relaxed focus:outline-none focus:border-roseaccent"></textarea>
+          </div>
+
+          <!-- Multi-Image Uploader (1 to 30 images) -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="block text-xs font-bold uppercase tracking-wider text-cocoalight">
+                4. Hình Ảnh Sản Phẩm (Tối thiểu 1 - Tối đa 30 ảnh) <span class="text-roseaccent">*</span>
+              </label>
+              <span id="imageCountBadge" class="text-xs font-bold text-rosedark bg-blush px-2.5 py-0.5 rounded-full">
+                0 / 30 ảnh
+              </span>
+            </div>
+
+            <div class="border-2 border-dashed border-[#E6C5CC] hover:border-roseaccent bg-[#FFF9F7] rounded-2xl p-4 text-center transition-colors">
+              <input type="file" id="postImagesInput" accept="image/*" multiple onchange="handleImageFilesSelected(event)" class="hidden" />
+              <button type="button" onclick="document.getElementById('postImagesInput').click()" class="px-4 py-2.5 rounded-xl bg-blush hover:bg-roseaccent text-rosedark hover:text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2">
+                <span>📸</span>
+                <span>Chọn Ảnh Từ Điện Thoại / Máy Tính</span>
+              </button>
+              <p class="text-[11px] text-cocoalight mt-2">
+                Có thể chọn nhiều ảnh cùng lúc hoặc bấm chọn thêm nhiều lần (tối đa 30 ảnh/bài).
+              </p>
+
+              <!-- Preview Grid -->
+              <div id="imagePreviewGrid" class="mt-4 grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2.5 empty:hidden"></div>
+            </div>
+          </div>
+
+          <!-- Submit & Cancel Buttons -->
+          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+            <button type="button" id="cancelEditBtn" onclick="resetComposer()" class="hidden px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold transition-colors">
+              Hủy chỉnh sửa
+            </button>
+            <button type="submit" id="submitPostBtn" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-roseaccent to-rosedark hover:opacity-95 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+              <span>🌸</span>
+              <span id="submitPostBtnText">Đăng Bài Lên Cửa Hàng</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 1: ALBUM PHÂN LOẠI TỪNG MỤC HOA (DEFAULT HOME VIEW)              -->
+    <!-- ===================================================================== -->
+    <section id="pageAlbums" class="animate-fade">
+      <!-- Quick Search Bar -->
+      <div class="mb-6">
+        <div class="relative max-w-2xl mx-auto">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-cocoalight text-base">🔍</span>
+          <input
+            type="text"
+            id="homeSearchInput"
+            oninput="handleHomeSearch(this.value)"
+            placeholder="Tìm nhanh mẫu hoa lan, hoa hồng lụa, lá điểm, giá tiền..."
+            class="w-full pl-11 pr-24 py-3.5 rounded-2xl bg-white border border-[#EBCFD5] text-sm text-cocoa placeholder:text-cocoalight/70 shadow-2xs focus:outline-none focus:border-roseaccent"
+          />
+          <button
+            onclick="goToAllFeedWithSearch()"
+            class="absolute right-2 top-1/2 -translate-y-1/2 px-3.5 py-1.5 rounded-xl bg-blush hover:bg-roseaccent text-rosedark hover:text-white text-xs font-semibold transition-colors"
+          >
+            Tìm kiếm
+          </button>
+        </div>
+      </div>
+
+      <!-- Section Heading -->
+      <div class="flex items-end justify-between mb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-roseaccent">Danh Mục Cửa Hàng</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Album Phân Loại Hoa</h2>
+        </div>
+        <button onclick="switchTab('feed')" class="text-xs sm:text-sm font-semibold text-rosedark hover:underline flex items-center gap-1">
+          <span>Xem tất cả bài đăng</span>
+          <span>→</span>
+        </button>
+      </div>
+
+      <!-- 6 Flower Album Cards Grid -->
+      <div id="albumsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+
+      <!-- Selected Album Filtered Feed Preview (Shows right below when user clicks an album) -->
+      <div id="selectedAlbumSection" class="hidden mt-8 pt-6 border-t border-[#EED3D8] animate-fade">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-semibold text-roseaccent uppercase tracking-wider">Đang xem Album</span>
+            <h3 id="selectedAlbumTitle" class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Tên Album</h3>
+          </div>
+          <button onclick="closeSelectedAlbum()" class="px-3.5 py-2 rounded-xl bg-white border border-[#EBC7CE] text-xs font-semibold text-cocoa hover:bg-blush transition-colors">
+            ✕ Đóng danh mục này
+          </button>
+        </div>
+        <div id="selectedAlbumPosts" class="space-y-6"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PAGE 2: TẤT CẢ BÀI ĐĂNG LẦN LƯỢT THEO NGÀY THÁNG NĂM                  -->
+    <!-- ===================================================================== -->
+    <section id="pageFeed" class="hidden animate-fade">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-roseaccent">Cập Nhật Mới Nhất</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Tất Cả Bài Đăng Theo Ngày</h2>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-cocoalight text-sm">🔍</span>
+            <input
+              type="text"
+              id="feedSearchInput"
+              oninput="renderFeedPosts()"
+              placeholder="Tìm tên hoa, caption, giá..."
+              class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-white border border-[#EBCFD5] text-xs sm:text-sm text-cocoa focus:outline-none focus:border-roseaccent"
+            />
+          </div>
+          <select
+            id="feedCategoryFilter"
+            onchange="renderFeedPosts()"
+            class="px-3.5 py-2.5 rounded-xl bg-white border border-[#EBCFD5] text-xs sm:text-sm font-medium text-cocoa focus:outline-none focus:border-roseaccent"
+          >
+            <option value="ALL">Tất cả 6 mục hoa</option>
+            <option value="Hoa Lan Hồ Điệp">Hoa Lan Hồ Điệp</option>
+            <option value="Hoa Lụa Các Loại">Hoa Lụa Các Loại</option>
+            <option value="Hoa , Lá Set Theo Tone Đám Cưới">Hoa , Lá Set Theo Tone Đám Cưới</option>
+            <option value="Hoá , Lá Lên Bó">Hoá , Lá Lên Bó</option>
+            <option value="Hoa , Lá , Cành Lên Chậu , Giỏ , Bình">Hoa , Lá , Cành Lên Chậu , Giỏ , Bình</option>
+            <option value="Các Loại Lá Điểm">Các Loại Lá Điểm</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Feed Posts Container -->
+      <div id="feedPostsContainer" class="max-w-3xl mx-auto space-y-6">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Quick Contact Buttons (Zalo, Phone, TikTok, Facebook) -->
+  <div class="fixed bottom-4 right-4 z-30 flex flex-col gap-2.5">
+    <a
+      href="https://zalo.me/0988136346"
+      target="_blank"
+      rel="noopener"
+      title="Nhắn Zalo chốt đơn: 0988136346"
+      class="w-12 h-12 rounded-full bg-roseaccent hover:bg-rosedark text-white shadow-lg flex items-center justify-center font-bold text-xs tracking-tighter transition-transform hover:scale-105 border-2 border-white"
+    >
+      Zalo
+    </a>
+    <a
+      href="tel:0988136346"
+      title="Gọi Hotline: 0988136346"
+      class="w-12 h-12 rounded-full bg-cocoa hover:bg-black text-white shadow-lg flex items-center justify-center text-lg transition-transform hover:scale-105 border-2 border-white"
+    >
+      📞
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-12 bg-gradient-to-b from-[#FCE8EC]/60 to-[#F5E6DF] border-t border-[#EED3D8] text-cocoa">
+    <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-[#E5C6CD]">
+        <!-- Brand Info -->
+        <div>
+          <h3 class="font-display text-2xl font-bold text-cocoa">Hoa Lụa Khánh Huyền</h3>
+          <p class="text-xs sm:text-sm text-cocoalight mt-2 leading-relaxed">
+            Chuyên cung cấp sỉ & lẻ Hoa Lan Hồ Điệp, Hoa Lụa nghệ thuật, Set hoa cưới, Hoa lên bó, Hoa cắm bình & Các loại lá điểm trang trí.
+          </p>
+        </div>
+
+        <!-- Contact & Social Links -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-rosedark mb-2.5">Liên Hệ & Mạng Xã Hội</h4>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li>
+              <a href="tel:0988136346" class="hover:text-rosedark flex items-center gap-2 font-medium">
+                <span>📞 Hotline / Zalo:</span>
+                <span class="font-bold">0988.136.346</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@hoaluakhanhhuyen14?_r=1&_t=ZS-9BwzDusTG2X" target="_blank" rel="noopener" class="hover:text-rosedark flex items-center gap-2">
+                <span>🎵 TikTok:</span>
+                <span class="underline">@hoaluakhanhhuyen14</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/share/1F7SLp7zRY/?mibextid=wwXIfr" target="_blank" rel="noopener" class="hover:text-rosedark flex items-center gap-2">
+                <span>📘 Facebook:</span>
+                <span class="underline">Hoa Lụa Khánh Huyền</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bank Info -->
+        <div>
+          <h4 class="font-bold text-sm uppercase tracking-wider text-rosedark mb-2.5">Thông Tin Thanh Toán</h4>
+          <div class="bg-white/80 rounded-2xl p-3.5 border border-[#EBC7CE]">
+            <p class="text-xs text-cocoalight">Ngân hàng TMCP Đầu tư và Phát triển Việt Nam</p>
+            <p class="font-bold text-sm text-cocoa mt-0.5">BIDV — STK: <span class="text-rosedark">8854133409</span></p>
+            <button onclick="copyBankAccount()" class="mt-2 px-3 py-1 rounded-lg bg-blush hover:bg-roseaccent hover:text-white text-rosedark text-xs font-semibold transition-colors">
+              📋 Sao chép số tài khoản
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cocoalight">
+        <p>© 2026 Hoa Lụa Khánh Huyền. Tất cả quyền được bảo lưu.</p>
+        <button onclick="handleAuthButtonClick()" class="hover:text-rosedark underline">
+          Khu vực quản lý dành cho chủ shop
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: OWNER LOGIN                                                    -->
+  <!-- ===================================================================== -->
+  <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FFF9F7] border border-[#EBC7CE] rounded-3xl max-w-md w-full p-6 shadow-xl animate-fade">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-blush text-rosedark flex items-center justify-center text-base">🔐</span>
+          <div>
+            <h3 class="font-bold text-lg text-cocoa">Chủ Shop Đăng Nhập</h3>
+            <p class="text-xs text-cocoalight">Chỉ tài khoản chủ shop mới có quyền đăng & sửa bài</p>
+          </div>
+        </div>
+        <button onclick="closeLoginModal()" class="w-8 h-8 rounded-full bg-white border border-[#EBC7CE] text-cocoalight hover:text-cocoa flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-cocoa mb-1">Email đăng nhập</label>
+          <input
+            type="email"
+            id="loginEmail"
+            required
+            placeholder="Nhập email chủ shop..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E6C5CC] text-sm text-cocoa focus:outline-none focus:border-roseaccent"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-cocoa mb-1">Mật khẩu</label>
+          <div class="relative">
+            <input
+              type="password"
+              id="loginPassword"
+              required
+              placeholder="Nhập mật khẩu..."
+              class="w-full px-3.5 py-2.5 pr-11 rounded-xl bg-white border border-[#E6C5CC] text-sm text-cocoa focus:outline-none focus:border-roseaccent"
+            />
+            <button
+              type="button"
+              onclick="togglePasswordVisibility()"
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-cocoalight hover:text-cocoa font-medium"
+            >
+              Hiện
+            </button>
+          </div>
+        </div>
+
+        <p id="loginErrorMsg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-roseaccent to-rosedark text-white font-bold text-sm shadow-sm hover:opacity-95 transition-opacity">
+          Đăng Nhập Quản Lý
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: CUSTOM CONFIRM DELETE                                          -->
+  <!-- ===================================================================== -->
+  <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white border border-[#EBC7CE] rounded-3xl max-w-sm w-full p-6 shadow-xl animate-fade text-center">
+      <div class="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-xl mx-auto mb-3">
+        🗑️
+      </div>
+      <h3 class="font-bold text-lg text-cocoa">Xóa bài đăng này?</h3>
+      <p class="text-xs sm:text-sm text-cocoalight mt-1.5">
+        Bài đăng và toàn bộ hình ảnh kèm theo sẽ bị xóa khỏi cửa hàng. Bạn chắc chắn chứ?
+      </p>
+      <div class="mt-5 flex items-center gap-2.5">
+        <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs sm:text-sm font-semibold">
+          Hủy bỏ
+        </button>
+        <button onclick="confirmDeletePost()" class="flex-1 py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white text-xs sm:text-sm font-semibold">
+          Xóa bài ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: FULLSCREEN IMAGE LIGHTBOX GALLERY (1 - 30 IMAGES)              -->
+  <!-- ===================================================================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 flex flex-col justify-between p-3 sm:p-6">
+    <div class="flex items-center justify-between text-white">
+      <span id="lightboxCounter" class="text-xs sm:text-sm font-semibold bg-white/15 px-3 py-1 rounded-full">
+        1 / 1
+      </span>
+      <button onclick="closeLightbox()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-lg">
+        ✕
+      </button>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center my-3 overflow-hidden">
+      <button onclick="prevLightboxImage()" class="absolute left-1 sm:left-4 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center text-xl">
+        ‹
+      </button>
+      <img id="lightboxImage" src="" alt="Chi tiết sản phẩm hoa" class="max-h-[75vh] max-w-full object-contain rounded-xl shadow-2xl" />
+      <button onclick="nextLightboxImage()" class="absolute right-1 sm:right-4 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/20 hover:bg-white/40 text-white flex items-center justify-center text-xl">
+        ›
+      </button>
+    </div>
+
+    <div id="lightboxThumbnails" class="flex items-center justify-center gap-2 overflow-x-auto py-1"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden bg-cocoa text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg border border-white/15">
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE & APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, doc, setDoc, getDocs, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Fixed Owner Credentials as requested
+    const OWNER_EMAIL = "caokahuien00@gmail.com";
+    const OWNER_PASS = "Caohuyen123@";
+
+    // 6 Exact Flower Categories
+    const FLOWER_CATEGORIES = [
+      {
+        id: "cat-1",
+        name: "Hoa Lan Hồ Điệp",
+        subtitle: "Dưới 50 cành tính lẻ • Trên 50 cành giá sỉ cực tốt",
+        badge: "Lan Hồ Điệp Cao Cấp",
+        svg: `<svg class="w-12 h-12 text-rosedark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M32 58V22" stroke-linecap="round"/>
+                <path d="M32 46C22 46 16 40 16 33C23 33 29 38 32 46Z"/>
+                <path d="M32 40C42 40 48 34 48 27C41 27 35 32 32 40Z"/>
+                <path d="M32 24C21 24 16 15 22 9C27 6 32 11 32 16C32 11 37 6 42 9C48 15 43 24 32 24Z"/>
+                <circle cx="32" cy="18" r="3" fill="currentColor"/>
+              </svg>`
+      },
+      {
+        id: "cat-2",
+        name: "Hoa Lụa Các Loại",
+        subtitle: "Hồng lụa, mẫu đơn, tulip, cẩm tú cầu... Sỉ từ 5 cành",
+        badge: "Đa Dạng Chủng Loại",
+        svg: `<svg class="w-12 h-12 text-rosedark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M32 56V32" stroke-linecap="round"/>
+                <path d="M32 28C22 28 18 18 25 12C29 9 35 9 39 12C46 18 42 28 32 28Z"/>
+                <path d="M27 19C29 15 35 15 37 19C39 23 34 26 32 24C30 26 25 23 27 19Z"/>
+                <path d="M32 44C25 44 21 39 21 34C27 34 30 38 32 44Z"/>
+              </svg>`
+      },
+      {
+        id: "cat-3",
+        name: "Hoa , Lá Set Theo Tone Đám Cưới",
+        subtitle: "Set hoa cổng cưới, gia tiên, sự kiện phối sẵn tone màu",
+        badge: "Set Tone Cưới & Sự Kiện",
+        svg: `<svg class="w-12 h-12 text-rosedark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M14 52C14 28 22 14 32 14C42 14 50 28 50 52" stroke-linecap="round"/>
+                <circle cx="32" cy="14" r="5"/>
+                <circle cx="21" cy="21" r="4"/>
+                <circle cx="43" cy="21" r="4"/>
+                <path d="M17 28L12 25M47 28L52 25" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: "cat-4",
+        name: "Hoá , Lá Lên Bó",
+        subtitle: "Các mẫu hoa bó sẵn & hoa cành chuyên phối bó quà tặng",
+        badge: "Hoa Lên Bó Đẹp",
+        svg: `<svg class="w-12 h-12 text-rosedark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M22 30L32 56L42 30H22Z" stroke-linejoin="round"/>
+                <circle cx="25" cy="22" r="5"/>
+                <circle cx="39" cy="22" r="5"/>
+                <circle cx="32" cy="17" r="5"/>
+                <path d="M28 43H36" stroke-linecap="round"/>
+              </svg>`
+      },
+      {
+        id: "cat-5",
+        name: "Hoa , Lá , Cành Lên Chậu , Giỏ , Bình",
+        subtitle: "Cành dài trang trí bình gốm, giỏ hoa để bàn, chậu decor",
+        badge: "Cắm Bình & Giỏ Decor",
+        svg: `<svg class="w-12 h-12 text-rosedark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M24 34H40L44 54H20L24 34Z" stroke-linejoin="round"/>
+                <path d="M32 34V18M27 34L21 21M37 34L43 21" stroke-linecap="round"/>
+                <circle cx="32" cy="14" r="4"/>
+                <circle cx="20" cy="18" r="3.5"/>
+                <circle cx="44" cy="18" r="3.5"/>
+              </svg>`
+      },
+      {
+        id: "cat-6",
+        name: "Các Loại Lá Điểm",
+        subtitle: "Lá bạc, lá táo, dương xỉ, lá khuynh diệp cắm kèm tôn hoa",
+        badge: "Lá Điểm & Phụ Kiện",
+        svg: `<svg class="w-12 h-12 text-rosedark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M18 50C26 38 36 26 48 14" stroke-linecap="round"/>
+                <path d="M28 38C20 36 18 28 24 25C28 29 29 34 28 38Z"/>
+                <path d="M38 26C30 24 28 16 34 13C38 17 39 22 38 26Z"/>
+                <path d="M34 32C42 32 46 39 41 44C36 41 34 36 34 32Z"/>
+              </svg>`
+      }
+    ];
+
+    // State Management
+    let allPosts = [];
+    let isOwnerLoggedIn = false;
+    let currentTab = "albums";
+    let selectedAlbumName = null;
+    let composerImages = []; // Array of compressed Data URLs (1 to 30)
+    let pendingDeletePostId = null;
+    let lightboxImages = [];
+    let lightboxCurrentIdx = 0;
+
+    // Firebase Setup
+    const appId = typeof __app_id !== "undefined" ? __app_id : "hoa-lua-khanh-huyen";
+    const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+    let db = null;
+    let auth = null;
+    let currentFirebaseUser = null;
+
+    // Generate clean SVG flower illustration data URL for initial sample posts
+    function createSampleFlowerSvgDataUrl(title, bgHex, accentHex) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bgHex}"/>
+            <stop offset="100%" stop-color="#FFF9F7"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="800" fill="url(#g)"/>
+        <circle cx="400" cy="340" r="170" fill="none" stroke="${accentHex}" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
+        <g transform="translate(400,340)" fill="none" stroke="${accentHex}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M0 220 V 30"/>
+          <path d="M0 150 C -75 150, -110 100, -110 55 C -60 55, -20 90, 0 150 Z" fill="${accentHex}" fill-opacity="0.1"/>
+          <path d="M0 120 C 75 120, 110 70, 110 25 C 60 25, 20 60, 0 120 Z" fill="${accentHex}" fill-opacity="0.1"/>
+          <path d="M0 30 C -80 30, -115 -35, -70 -80 C -35 -105, 0 -65, 0 -30 C 0 -65, 35 -105, 70 -80 C 115 -35, 80 30, 0 30 Z" fill="${accentHex}" fill-opacity="0.16"/>
+          <circle cx="0" cy="-15" r="18" fill="${accentHex}"/>
+        </g>
+        <text x="400" y="630" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#4A3538">${title}</text>
+        <text x="400" y="675" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#7A6064">Hoa Lụa Khánh Huyền • 0988.136.346</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    // Seed initial sample posts if database is empty so shop looks ready immediately
+    async function seedInitialPostsIfEmpty() {
+      if (!db || !currentFirebaseUser) return;
+      try {
+        const postsCol = collection(db, "artifacts", appId, "public", "data", "flower_posts");
+        const snap = await getDocs(postsCol);
+        if (!snap.empty) return;
+
+        const now = Date.now();
+        const samples = [
+          {
+            id: "sample-1",
+            category: "Hoa Lan Hồ Điệp",
+            price: "38.000đ / cành (Sỉ từ 50 cành ib giá tốt)",
+            caption: "🌸 Lan Hồ Điệp cao su loại 1 cánh dày mịn như thật, độ rủ tự nhiên cực sang.\n✨ Đủ bảng màu: Trắng lưỡi đỏ, Vàng chanh, Hồng phấn, Tím đột biến.\n📌 Quy định: Dưới 50 cành tính lẻ, từ 50 cành trở lên tính giá sỉ — lấy càng nhiều giá càng rẻ!",
+            images: [createSampleFlowerSvgDataUrl("Hoa Lan Hồ Điệp Cao Su", "#FCE8EC", "#D87A8A")],
+            createdAt: now - 1000 * 60 * 10
+          },
+          {
+            id: "sample-2",
+            category: "Hoa Lụa Các Loại",
+            price: "25.000đ / cành (Sỉ từ 5 cành/loại)",
+            caption: "🌹 Hoa Hồng Lụa Nhung & Mẫu Đơn cao cấp nhiều lớp cánh bồng bềnh.\n💐 Màu hồng pastel, kem bơ, đỏ rượu vang chuẩn tone Hàn Quốc.\n📦 Sỉ từ 5 cành/loại (trừ mã cắt mẫu lấy lẻ từ 1 cành).",
+            images: [createSampleFlowerSvgDataUrl("Hoa Hồng & Mẫu Đơn Lụa", "#F8E1E7", "#C86477")],
+            createdAt: now - 1000 * 60 * 60 * 2
+          },
+          {
+            id: "sample-3",
+            category: "Hoa , Lá Set Theo Tone Đám Cưới",
+            price: "450.000đ / set phối sẵn",
+            caption: "💍 Set Hoa & Lá phối sẵn theo tone Trắng - Hồng Kem - Cam Đào chuyên trang trí cổng cưới, bàn gia tiên, backdrop sự kiện.\n✨ Tiết kiệm thời gian phối màu, lên form cực kỳ sang trọng.",
+            images: [createSampleFlowerSvgDataUrl("Set Hoa Tone Cưới & Sự Kiện", "#F5E6DF", "#B85B6B")],
+            createdAt: now - 1000 * 60 * 60 * 5
+          },
+          {
+            id: "sample-4",
+            category: "Hoá , Lá Lên Bó",
+            price: "120.000đ / bó",
+            caption: "💐 Các dòng hoa cành & hoa phối sẵn chuyên lên bó tặng sinh nhật, lễ tốt nghiệp, khai trương.\n🎀 Cánh hoa giữ form bền đẹp mãi với thời gian.",
+            images: [createSampleFlowerSvgDataUrl("Hoa & Lá Chuyên Lên Bó", "#FCE8EC", "#D87A8A")],
+            createdAt: now - 1000 * 60 * 60 * 24
+          },
+          {
+            id: "sample-5",
+            category: "Hoa , Lá , Cành Lên Chậu , Giỏ , Bình",
+            price: "65.000đ / cành dài",
+            caption: "🏺 Cành hoa mộc lan, đào đông, tuyết mai lụa dáng cao chuyên cắm bình gốm, giỏ mây decor phòng khách & spa.",
+            images: [createSampleFlowerSvgDataUrl("Hoa Cành Cắm Bình & Giỏ", "#F5E6DF", "#B85B6B")],
+            createdAt: now - 1000 * 60 * 60 * 48
+          },
+          {
+            id: "sample-6",
+            category: "Các Loại Lá Điểm",
+            price: "15.000đ / cành (Sỉ từ 5 cành)",
+            caption: "🌿 Lá bạc, lá khuynh diệp, lá táo, dương xỉ phủ phấn tự nhiên giúp bó hoa & bình hoa thêm mềm mại, có chiều sâu.",
+            images: [createSampleFlowerSvgDataUrl("Các Loại Lá Điểm Trang Trí", "#F2ECE7", "#7A8B74")],
+            createdAt: now - 1000 * 60 * 60 * 72
+          }
+        ];
+
+        for (const item of samples) {
+          await savePostToFirestore(item);
+        }
+      } catch (err) {
+        console.error("Seed sample error:", err);
+      }
+    }
+
+    // Save post along with image chunks (handles up to 30 images safely past Firestore 1MB doc limit)
+    async function savePostToFirestore(postObj) {
+      if (!db || !currentFirebaseUser) {
+        throw new Error("Chưa kết nối được cơ sở dữ liệu.");
+      }
+      const postId = postObj.id;
+      const images = postObj.images || [];
+      // Split images into chunks of 3 per sub-document so each document stays well below 1MB
+      const chunkSize = 3;
+      const chunks = [];
+      for (let i = 0; i < images.length; i += chunkSize) {
+        chunks.push(images.slice(i, i + chunkSize));
+      }
+
+      const mainDocRef = doc(db, "artifacts", appId, "public", "data", "flower_posts", postId);
+      await setDoc(mainDocRef, {
+        id: postId,
+        category: postObj.category,
+        price: postObj.price,
+        caption: postObj.caption,
+        createdAt: postObj.createdAt,
+        updatedAt: Date.now(),
+        imageCount: images.length,
+        chunkCount: chunks.length,
+        coverImage: images[0] || ""
+      });
+
+      // Save each image chunk
+      for (let idx = 0; idx < chunks.length; idx++) {
+        const chunkDocRef = doc(db, "artifacts", appId, "public", "data", "flower_post_images", `${postId}_chunk_${idx}`);
+        await setDoc(chunkDocRef, {
+          postId: postId,
+          chunkIndex: idx,
+          images: JSON.stringify(chunks[idx])
+        });
+      }
+    }
+
+    // Load all images for posts from chunks
+    async function hydratePostsWithImages(rawPosts) {
+      if (!db || !currentFirebaseUser) return rawPosts;
+      try {
+        const chunksCol = collection(db, "artifacts", appId, "public", "data", "flower_post_images");
+        const chunkSnap = await getDocs(chunksCol);
+        const chunkMap = {};
+
+        chunkSnap.forEach((d) => {
+          const data = d.data();
+          if (!chunkMap[data.postId]) chunkMap[data.postId] = [];
+          let parsed = [];
+          try {
+            parsed = JSON.parse(data.images || "[]");
+          } catch (e) {
+            parsed = [];
+          }
+          chunkMap[data.postId].push({
+            index: data.chunkIndex || 0,
+            images: parsed
+          });
+        });
+
+        return rawPosts.map((post) => {
+          const postChunks = chunkMap[post.id];
+          if (postChunks && postChunks.length > 0) {
+            postChunks.sort((a, b) => a.index - b.index);
+            const merged = postChunks.flatMap((c) => c.images);
+            return { ...post, images: merged };
+          }
+          return { ...post, images: post.coverImage ? [post.coverImage] : [] };
+        });
+      } catch (err) {
+        console.error("Hydrate images error:", err);
+        return rawPosts.map((p) => ({ ...p, images: p.coverImage ? [p.coverImage] : [] }));
+      }
+    }
+
+    // Initialize Firebase Auth & Real-time Listener
+    async function initFirebase() {
+      if (!firebaseConfig) {
+        showToast("Không tìm thấy cấu hình máy chủ dữ liệu.");
+        return;
+      }
+      try {
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+          if (!user) return;
+          currentFirebaseUser = user;
+
+          await seedInitialPostsIfEmpty();
+
+          const postsCol = collection(db, "artifacts", appId, "public", "data", "flower_posts");
+          onSnapshot(
+            postsCol,
+            async (snapshot) => {
+              const rawList = [];
+              snapshot.forEach((docSnap) => {
+                rawList.push(docSnap.data());
+              });
+              // Sort newest first in memory (Rule 2)
+              rawList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+              allPosts = await hydratePostsWithImages(rawList);
+              renderAlbumsGrid();
+              renderFeedPosts();
+              if (selectedAlbumName) {
+                renderSelectedAlbumPosts();
+              }
+            },
+            (error) => {
+              console.error("Firestore listener error:", error);
+              showToast("Lỗi tải dữ liệu bài đăng.");
+            }
+          );
+        });
+      } catch (err) {
+        console.error("Firebase init error:", err);
+      }
+    }
+
+    // =========================================================================
+    // OWNER AUTHENTICATION (Strict check for caokahuien00@gmail.com)
+    // =========================================================================
+    function restoreOwnerSession() {
+      // Use sessionStorage / in-memory flag (avoiding localStorage per rules)
+      if (window.__ownerAuthenticated === true) {
+        isOwnerLoggedIn = true;
+      }
+      updateAuthUI();
+    }
+
+    window.handleAuthButtonClick = function () {
+      if (isOwnerLoggedIn) {
+        // Scroll smoothly to composer
+        const composer = document.getElementById("adminComposerSection");
+        composer.classList.remove("hidden");
+        composer.scrollIntoView({ behavior: "smooth" });
+      } else {
+        document.getElementById("loginErrorMsg").classList.add("hidden");
+        document.getElementById("loginModal").classList.remove("hidden");
+      }
+    };
+
+    window.closeLoginModal = function () {
+      document.getElementById("loginModal").classList.add("hidden");
+    };
+
+    window.togglePasswordVisibility = function () {
+      const pwdInput = document.getElementById("loginPassword");
+      pwdInput.type = pwdInput.type === "password" ? "text" : "password";
+    };
+
+    window.handleLoginSubmit = function (e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("loginPassword").value;
+      const errBox = document.getElementById("loginErrorMsg");
+
+      if (email === OWNER_EMAIL.toLowerCase() && pass === OWNER_PASS) {
+        isOwnerLoggedIn = true;
+        window.__ownerAuthenticated = true;
+        errBox.classList.add("hidden");
+        closeLoginModal();
+        updateAuthUI();
+        renderAlbumsGrid();
+        renderFeedPosts();
+        if (selectedAlbumName) renderSelectedAlbumPosts();
+        showToast("🌸 Đăng nhập chủ shop thành công!");
+      } else {
+        errBox.textContent = "Sai email hoặc mật khẩu chủ shop. Vui lòng kiểm tra lại!";
+        errBox.classList.remove("hidden");
+      }
+    };
+
+    window.logoutOwner = function () {
+      isOwnerLoggedIn = false;
+      window.__ownerAuthenticated = false;
+      resetComposer();
+      updateAuthUI();
+      renderAlbumsGrid();
+      renderFeedPosts();
+      if (selectedAlbumName) renderSelectedAlbumPosts();
+      showToast("Đã đăng xuất khỏi tài khoản chủ shop.");
+    };
+
+    function updateAuthUI() {
+      const composer = document.getElementById("adminComposerSection");
+      const deskText = document.getElementById("desktopAuthText");
+      const deskIcon = document.getElementById("desktopAuthIcon");
+      const mobText = document.getElementById("mobileAuthText");
+      const mobIcon = document.getElementById("mobileAuthIcon");
+
+      if (isOwnerLoggedIn) {
+        composer.classList.remove("hidden");
+        deskText.textContent = "Đăng Bài Mới";
+        deskIcon.textContent = "✍️";
+        mobText.textContent = "Đăng Bài";
+        mobIcon.textContent = "✍️";
+      } else {
+        composer.classList.add("hidden");
+        deskText.textContent = "Chủ Shop Đăng Nhập";
+        deskIcon.textContent = "🔐";
+        mobText.textContent = "Chủ Shop";
+        mobIcon.textContent = "🔐";
+      }
+    }
+
+    // =========================================================================
+    // IMAGE COMPRESSION & MULTI-UPLOAD (1 TO 30 IMAGES)
+    // =========================================================================
+    function compressImageFile(file, maxDim = 960, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleImageFilesSelected = async function (event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+
+      const remainingSlots = 30 - composerImages.length;
+      if (remainingSlots <= 0) {
+        showToast("Đã đạt tối đa 30 ảnh cho 1 bài đăng!");
+        event.target.value = "";
+        return;
+      }
+
+      const filesToProcess = files.slice(0, remainingSlots);
+      if (files.length > remainingSlots) {
+        showToast(`Chỉ thêm được ${remainingSlots} ảnh nữa (tối đa 30 ảnh/bài).`);
+      }
+
+      showToast("Đang tối ưu hình ảnh...");
+      for (const file of filesToProcess) {
+        try {
+          const compressed = await compressImageFile(file);
+          composerImages.push(compressed);
+        } catch (err) {
+          console.error("Image compress error:", err);
+        }
+      }
+      event.target.value = "";
+      renderComposerImagePreviews();
+    };
+
+    window.removeComposerImage = function (index) {
+      composerImages.splice(index, 1);
+      renderComposerImagePreviews();
+    };
+
+    function renderComposerImagePreviews() {
+      const grid = document.getElementById("imagePreviewGrid");
+      const badge = document.getElementById("imageCountBadge");
+      badge.textContent = `${composerImages.length} / 30 ảnh`;
+
+      grid.innerHTML = composerImages
+        .map(
+          (src, idx) => `
+          <div class="relative group aspect-square rounded-xl overflow-hidden border border-[#EBC7CE] bg-white">
+            <img src="${src}" alt="Ảnh ${idx + 1}" class="w-full h-full object-cover" />
+            <span class="absolute bottom-1 left-1 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded-md">${idx + 1}</span>
+            <button
+              type="button"
+              onclick="removeComposerImage(${idx})"
+              class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-500 text-white text-xs flex items-center justify-center shadow-sm hover:bg-red-600"
+              title="Xóa ảnh này"
+            >
+              ✕
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // CREATE, EDIT, DELETE POSTS
+    // =========================================================================
+    window.handlePostSubmit = async function (e) {
+      e.preventDefault();
+      if (!isOwnerLoggedIn) {
+        showToast("Vui lòng đăng nhập tài khoản chủ shop trước!");
+        return;
+      }
+      if (composerImages.length < 1) {
+        showToast("Vui lòng chọn ít nhất 1 ảnh sản phẩm (tối đa 30 ảnh)!");
+        return;
+      }
+
+      const submitBtn = document.getElementById("submitPostBtn");
+      const submitText = document.getElementById("submitPostBtnText");
+      submitBtn.disabled = true;
+      submitText.textContent = "Đang lưu bài đăng...";
+
+      try {
+        const editingId = document.getElementById("editingPostId").value;
+        const category = document.getElementById("postCategory").value;
+        const price = document.getElementById("postPrice").value.trim();
+        const caption = document.getElementById("postCaption").value.trim();
+
+        const existingPost = editingId ? allPosts.find((p) => p.id === editingId) : null;
+        const postObj = {
+          id: editingId || `post_${Date.now()}`,
+          category,
+          price,
+          caption,
+          images: [...composerImages],
+          createdAt: existingPost ? existingPost.createdAt : Date.now()
+        };
+
+        await savePostToFirestore(postObj);
+        resetComposer();
+        showToast(editingId ? "✅ Đã cập nhật bài đăng thành công!" : "🌸 Đã đăng sản phẩm mới lên cửa hàng!");
+      } catch (err) {
+        console.error("Save post error:", err);
+        showToast("Có lỗi khi lưu bài đăng, vui lòng thử lại!");
+      } finally {
+        submitBtn.disabled = false;
+        submitText.textContent = "Đăng Bài Lên Cửa Hàng";
+      }
+    };
+
+    window.startEditPost = function (postId) {
+      if (!isOwnerLoggedIn) return;
+      const post = allPosts.find((p) => p.id === postId);
+      if (!post) return;
+
+      document.getElementById("editingPostId").value = post.id;
+      document.getElementById("postCategory").value = post.category;
+      document.getElementById("postPrice").value = post.price;
+      document.getElementById("postCaption").value = post.caption;
+      composerImages = [...(post.images || [])];
+      renderComposerImagePreviews();
+
+      document.getElementById("composerTitle").textContent = "Chỉnh Sửa Bài Đăng";
+      document.getElementById("submitPostBtnText").textContent = "Lưu Thay Đổi";
+      document.getElementById("cancelEditBtn").classList.remove("hidden");
+
+      const composer = document.getElementById("adminComposerSection");
+      composer.classList.remove("hidden");
+      composer.scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.resetComposer = function () {
+      document.getElementById("editingPostId").value = "";
+      document.getElementById("postForm").reset();
+      composerImages = [];
+      renderComposerImagePreviews();
+      document.getElementById("composerTitle").textContent = "Đăng Bài Sản Phẩm Mới";
+      document.getElementById("submitPostBtnText").textContent = "Đăng Bài Lên Cửa Hàng";
+      document.getElementById("cancelEditBtn").classList.add("hidden");
+    };
+
+    window.askDeletePost = function (postId) {
+      if (!isOwnerLoggedIn) return;
+      pendingDeletePostId = postId;
+      document.getElementById("confirmDeleteModal").classList.remove("hidden");
+    };
+
+    window.closeDeleteModal = function () {
+      pendingDeletePostId = null;
+      document.getElementById("confirmDeleteModal").classList.add("hidden");
+    };
+
+    window.confirmDeletePost = async function () {
+      if (!pendingDeletePostId || !db || !currentFirebaseUser) return;
+      const targetId = pendingDeletePostId;
+      closeDeleteModal();
+      try {
+        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "flower_posts", targetId));
+        // Clean up chunks
+        for (let i = 0; i < 12; i++) {
+          deleteDoc(doc(db, "artifacts", appId, "public", "data", "flower_post_images", `${targetId}_chunk_${i}`)).catch(() => {});
+        }
+        showToast("🗑️ Đã xóa bài đăng!");
+      } catch (err) {
+        console.error("Delete post error:", err);
+        showToast("Không thể xóa bài đăng lúc này.");
+      }
+    };
+
+    // =========================================================================
+    // NAVIGATION & RENDERING (PAGE 1: ALBUMS & PAGE 2: CHRONOLOGICAL FEED)
+    // =========================================================================
+    window.switchTab = function (tabName) {
+      currentTab = tabName;
+      const pageAlbums = document.getElementById("pageAlbums");
+      const pageFeed = document.getElementById("pageFeed");
+      const btnAlbums = document.getElementById("tabAlbumsBtn");
+      const btnFeed = document.getElementById("tabFeedBtn");
+
+      if (tabName === "albums") {
+        pageAlbums.classList.remove("hidden");
+        pageFeed.classList.add("hidden");
+        btnAlbums.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-rosedark shadow-xs";
+        btnFeed.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-cocoalight hover:text-cocoa";
+      } else {
+        pageAlbums.classList.add("hidden");
+        pageFeed.classList.remove("hidden");
+        btnFeed.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 bg-white text-rosedark shadow-xs";
+        btnAlbums.className = "flex-1 md:flex-none px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center justify-center gap-1.5 text-cocoalight hover:text-cocoa";
+        renderFeedPosts();
+      }
+    };
+
+    window.handleHomeSearch = function (val) {
+      // Live sync search box with Page 2 search box
+      document.getElementById("feedSearchInput").value = val;
+    };
+
+    window.goToAllFeedWithSearch = function () {
+      const val = document.getElementById("homeSearchInput").value;
+      document.getElementById("feedSearchInput").value = val;
+      document.getElementById("feedCategoryFilter").value = "ALL";
+      switchTab("feed");
+    };
+
+    function renderAlbumsGrid() {
+      const grid = document.getElementById("albumsGrid");
+      grid.innerHTML = FLOWER_CATEGORIES.map((cat) => {
+        const matchingPosts = allPosts.filter((p) => p.category === cat.name);
+        const latestCover = matchingPosts[0]?.images?.[0] || "";
+        const isSelected = selectedAlbumName === cat.name;
+
+        return `
+          <div
+            onclick="openAlbum('${cat.name.replace(/'/g, "\\'")}')"
+            class="group cursor-pointer rounded-3xl bg-white border ${isSelected ? "border-roseaccent ring-2 ring-roseaccent/30" : "border-[#EED3D8]"} overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
+          >
+            <div>
+              <!-- Album Cover Preview -->
+              <div class="relative h-44 bg-gradient-to-br from-[#FCE8EC] via-[#FFF4F2] to-[#F5E6DF] overflow-hidden flex items-center justify-center">
+                ${
+                  latestCover
+                    ? `<img src="${latestCover}" alt="${cat.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                       <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></div>`
+                    : `<div class="p-6 flex flex-col items-center justify-center">${cat.svg}</div>`
+                }
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-xs text-rosedark text-[11px] font-bold shadow-2xs">
+                  ${cat.badge}
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-cocoa/85 text-white text-[11px] font-semibold">
+                  ${matchingPosts.length} mẫu hoa
+                </span>
+              </div>
+
+              <!-- Album Title & Subtitle -->
+              <div class="p-4">
+                <div class="flex items-start gap-2.5">
+                  <div class="shrink-0 mt-0.5">${cat.svg}</div>
+                  <div>
+                    <h3 class="font-bold text-base sm:text-lg text-cocoa group-hover:text-rosedark transition-colors leading-snug">
+                      ${cat.name}
+                    </h3>
+                    <p class="text-xs text-cocoalight mt-1 leading-relaxed">
+                      ${cat.subtitle}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 py-3 bg-[#FFF9F7] border-t border-[#F3E1E5] flex items-center justify-between text-xs font-semibold text-rosedark">
+              <span>Xem các mẫu trong mục này</span>
+              <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.openAlbum = function (categoryName) {
+      selectedAlbumName = categoryName;
+      renderAlbumsGrid();
+      const section = document.getElementById("selectedAlbumSection");
+      document.getElementById("selectedAlbumTitle").textContent = categoryName;
+      section.classList.remove("hidden");
+      renderSelectedAlbumPosts();
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+
+    window.closeSelectedAlbum = function () {
+      selectedAlbumName = null;
+      document.getElementById("selectedAlbumSection").classList.add("hidden");
+      renderAlbumsGrid();
+    };
+
+    function renderSelectedAlbumPosts() {
+      const container = document.getElementById("selectedAlbumPosts");
+      const filtered = allPosts.filter((p) => p.category === selectedAlbumName);
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-[#EED3D8] p-8 text-center">
+            <p class="text-sm text-cocoalight">Chưa có bài đăng nào trong mục <strong>${selectedAlbumName}</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+      container.innerHTML = `<div class="max-w-3xl mx-auto space-y-6">${filtered.map(buildPostCardHtml).join("")}</div>`;
+    }
+
+    window.renderFeedPosts = function () {
+      const container = document.getElementById("feedPostsContainer");
+      const keyword = (document.getElementById("feedSearchInput").value || "").trim().toLowerCase();
+      const catFilter = document.getElementById("feedCategoryFilter").value;
+
+      const filtered = allPosts.filter((post) => {
+        const matchCat = catFilter === "ALL" || post.category === catFilter;
+        const matchKey =
+          !keyword ||
+          (post.caption || "").toLowerCase().includes(keyword) ||
+          (post.price || "").toLowerCase().includes(keyword) ||
+          (post.category || "").toLowerCase().includes(keyword);
+        return matchCat && matchKey;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl border border-[#EED3D8] p-10 text-center">
+            <div class="text-3xl mb-2">🌷</div>
+            <p class="font-semibold text-cocoa">Không tìm thấy mẫu hoa phù hợp</p>
+            <p class="text-xs text-cocoalight mt-1">Thử đổi từ khóa tìm kiếm hoặc chọn "Tất cả 6 mục hoa" nhé!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(buildPostCardHtml).join("");
+    };
+
+    // Format Date & Time in Vietnamese (Ngày/Tháng/Năm)
+    function formatVietnameseDate(timestamp) {
+      if (!timestamp) return "Vừa xong";
+      const d = new Date(timestamp);
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      const year = d.getFullYear();
+      const hours = String(d.getHours()).padStart(2, "0");
+      const mins = String(d.getMinutes()).padStart(2, "0");
+      return `Ngày ${day}/${month}/${year} lúc ${hours}:${mins}`;
+    }
+
+    // Build Facebook-style Multi-Image Grid (1 to 30 images)
+    function buildFacebookImageGrid(postId, images) {
+      const count = images.length;
+      if (count === 0) return "";
+
+      if (count === 1) {
+        return `
+          <div onclick="openLightbox('${postId}', 0)" class="cursor-pointer overflow-hidden bg-[#FFF9F7] max-h-[520px] flex items-center justify-center">
+            <img src="${images[0]}" alt="Ảnh sản phẩm" class="w-full max-h-[520px] object-cover hover:scale-[1.01] transition-transform" />
+          </div>
+        `;
+      }
+
+      if (count === 2) {
+        return `
+          <div class="grid grid-cols-2 gap-1 bg-white">
+            ${images
+              .map(
+                (src, idx) => `
+              <div onclick="openLightbox('${postId}', ${idx})" class="cursor-pointer aspect-square overflow-hidden bg-[#FFF9F7]">
+                <img src="${src}" alt="Ảnh ${idx + 1}" class="w-full h-full object-cover hover:scale-105 transition-transform" />
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      if (count === 3) {
+        return `
+          <div class="grid grid-cols-2 gap-1 bg-white">
+            <div onclick="openLightbox('${postId}', 0)" class="cursor-pointer row-span-2 overflow-hidden bg-[#FFF9F7]">
+              <img src="${images[0]}" alt="Ảnh 1" class="w-full h-full object-cover hover:scale-105 transition-transform" />
+            </div>
+            <div onclick="openLightbox('${postId}', 1)" class="cursor-pointer aspect-square overflow-hidden bg-[#FFF9F7]">
+              <img src="${images[1]}" alt="Ảnh 2" class="w-full h-full object-cover hover:scale-105 transition-transform" />
+            </div>
+            <div onclick="openLightbox('${postId}', 2)" class="cursor-pointer aspect-square overflow-hidden bg-[#FFF9F7]">
+              <img src="${images[2]}" alt="Ảnh 3" class="w-full h-full object-cover hover:scale-105 transition-transform" />
+            </div>
+          </div>
+        `;
+      }
+
+      // 4 or more images (up to 30): Show 4 tiles + "+X ảnh" overlay on the 4th tile
+      const extraCount = count - 4;
+      return `
+        <div class="grid grid-cols-2 gap-1 bg-white">
+          ${images
+            .slice(0, 4)
+            .map(
+              (src, idx) => `
+            <div onclick="openLightbox('${postId}', ${idx})" class="relative cursor-pointer aspect-square overflow-hidden bg-[#FFF9F7]">
+              <img src="${src}" alt="Ảnh ${idx + 1}" class="w-full h-full object-cover hover:scale-105 transition-transform" />
+              ${
+                idx === 3 && extraCount > 0
+                  ? `<div class="absolute inset-0 bg-black/55 flex flex-col items-center justify-center text-white font-bold">
+                       <span class="text-2xl sm:text-3xl">+${extraCount}</span>
+                       <span class="text-xs font-normal mt-0.5">Xem tất cả ${count} ảnh</span>
+                     </div>`
+                  : ""
+              }
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return (str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildPostCardHtml(post) {
+      const images = post.images || [];
+      const dateLabel = formatVietnameseDate(post.createdAt);
+
+      return `
+        <article class="bg-white border border-[#EED3D8] rounded-3xl overflow-hidden shadow-2xs hover:shadow-sm transition-shadow">
+          <!-- Post Header -->
+          <div class="p-4 sm:p-5 pb-3 flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush to-beige border border-[#EBC7CE] flex items-center justify-center text-rosedark font-bold text-sm shrink-0">
+                🌸
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h4 class="font-bold text-sm sm:text-base text-cocoa">Hoa Lụa Khánh Huyền</h4>
+                  <span class="px-2.5 py-0.5 rounded-full bg-blush text-rosedark text-[11px] font-semibold">
+                    ${escapeHtml(post.category)}
+                  </span>
+                </div>
+                <p class="text-[11px] sm:text-xs text-cocoalight mt-0.5">
+                  🗓️ ${dateLabel} • ${images.length} ảnh
+                </p>
+              </div>
+            </div>
+
+            <!-- Owner Edit/Delete Actions -->
+            ${
+              isOwnerLoggedIn
+                ? `<div class="flex items-center gap-1.5 shrink-0">
+                     <button
+                       onclick="startEditPost('${post.id}')"
+                       class="px-2.5 py-1.5 rounded-xl bg-[#FFF9F7] hover:bg-blush text-cocoa hover:text-rosedark border border-[#EBC7CE] text-xs font-semibold transition-colors"
+                       title="Sửa bài"
+                     >
+                       ✏️ Sửa
+                     </button>
+                     <button
+                       onclick="askDeletePost('${post.id}')"
+                       class="px-2.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-semibold transition-colors"
+                       title="Xóa bài"
+                     >
+                       🗑️ Xóa
+                     </button>
+                   </div>`
+                : ""
+            }
+          </div>
+
+          <!-- Price Badge & Caption -->
+          <div class="px-4 sm:px-5 pb-4">
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-[#FCE8EC] to-[#F5E6DF] border border-[#EBC4CC] mb-3">
+              <span class="text-xs font-semibold text-cocoalight">Giá bán:</span>
+              <span class="text-sm sm:text-base font-bold text-rosedark">${escapeHtml(post.price)}</span>
+            </div>
+
+            <div class="text-sm text-cocoa leading-relaxed whitespace-pre-line">${escapeHtml(post.caption)}</div>
+          </div>
+
+          <!-- Images Grid -->
+          ${buildFacebookImageGrid(post.id, images)}
+
+          <!-- Order Action Footer -->
+          <div class="px-4 sm:px-5 py-3 bg-[#FFF9F7] border-t border-[#F3E1E5] flex flex-wrap items-center justify-between gap-2">
+            <button
+              onclick="orderViaZalo('${post.id}')"
+              class="flex-1 sm:flex-none px-4 py-2 rounded-xl bg-gradient-to-r from-roseaccent to-rosedark hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 shadow-2xs transition-opacity"
+            >
+              <span>💬</span>
+              <span>Đặt Mẫu Này Qua Zalo (0988.136.346)</span>
+            </button>
+
+            <a
+              href="tel:0988136346"
+              class="px-3.5 py-2 rounded-xl bg-white hover:bg-blush text-cocoa text-xs font-semibold border border-[#EBC7CE] transition-colors"
+            >
+              📞 Gọi ngay
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // LIGHTBOX GALLERY FOR VIEWING ALL 1-30 IMAGES
+    // =========================================================================
+    window.openLightbox = function (postId, startIdx = 0) {
+      const post = allPosts.find((p) => p.id === postId);
+      if (!post || !post.images || post.images.length === 0) return;
+      lightboxImages = post.images;
+      lightboxCurrentIdx = startIdx;
+      updateLightboxView();
+      document.getElementById("lightboxModal").classList.remove("hidden");
+    };
+
+    window.closeLightbox = function () {
+      document.getElementById("lightboxModal").classList.add("hidden");
+    };
+
+    window.prevLightboxImage = function () {
+      if (!lightboxImages.length) return;
+      lightboxCurrentIdx = (lightboxCurrentIdx - 1 + lightboxImages.length) % lightboxImages.length;
+      updateLightboxView();
+    };
+
+    window.nextLightboxImage = function () {
+      if (!lightboxImages.length) return;
+      lightboxCurrentIdx = (lightboxCurrentIdx + 1) % lightboxImages.length;
+      updateLightboxView();
+    };
+
+    window.selectLightboxImage = function (idx) {
+      lightboxCurrentIdx = idx;
+      updateLightboxView();
+    };
+
+    function updateLightboxView() {
+      document.getElementById("lightboxImage").src = lightboxImages[lightboxCurrentIdx];
+      document.getElementById("lightboxCounter").textContent = `${lightboxCurrentIdx + 1} / ${lightboxImages.length}`;
+
+      const thumbs = document.getElementById("lightboxThumbnails");
+      thumbs.innerHTML = lightboxImages
+        .map(
+          (src, idx) => `
+          <button
+            onclick="selectLightboxImage(${idx})"
+            class="w-11 h-11 rounded-lg overflow-hidden shrink-0 border-2 ${idx === lightboxCurrentIdx ? "border-roseaccent scale-105" : "border-transparent opacity-60 hover:opacity-100"} transition-all"
+          >
+            <img src="${src}" class="w-full h-full object-cover" />
+          </button>
+        `
+        )
+        .join("");
+    }
+
+    // =========================================================================
+    // UTILITIES: COPY BANK ACCOUNT, ORDER ZALO, TOGGLE POLICY, TOAST
+    // =========================================================================
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    window.copyBankAccount = function () {
+      copyTextFallback("8854133409");
+      showToast("📋 Đã sao chép STK BIDV: 8854133409");
+    };
+
+    window.orderViaZalo = function (postId) {
+      const post = allPosts.find((p) => p.id === postId);
+      if (post) {
+        const summary = `Chào Hoa Lụa Khánh Huyền, mình muốn hỏi mẫu [${post.category}] - Giá: ${post.price} - "${post.caption.slice(0, 60)}..."`;
+        copyTextFallback(summary);
+        showToast("Đã sao chép thông tin mẫu hoa & mở Zalo shop...");
+      }
+      window.open("https://zalo.me/0988136346", "_blank", "noopener");
+    };
+
+    window.togglePolicyBox = function () {
+      const content = document.getElementById("policyContent");
+      const btn = document.getElementById("policyToggleBtn");
+      const isHidden = content.classList.toggle("hidden");
+      btn.textContent = isHidden ? "Xem quy định ▼" : "Thu gọn ▲";
+    };
+
+    let toastTimer = null;
+    window.showToast = function (msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3000);
+    };
+
+    // Keyboard navigation for Lightbox
+    document.addEventListener("keydown", (e) => {
+      const lb = document.getElementById("lightboxModal");
+      if (lb.classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft") prevLightboxImage();
+      if (e.key === "ArrowRight") nextLightboxImage();
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // Boot Application
+    window.addEventListener("load", () => {
+      restoreOwnerSession();
+      renderAlbumsGrid();
+      initFirebase();
+    });
+  </script>
+</body>
+</html>
