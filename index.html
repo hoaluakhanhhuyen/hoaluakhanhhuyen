@@ -45,7 +45,6 @@
       font-family: 'Cormorant Garamond', serif;
     }
 
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -59,12 +58,6 @@
     }
     ::-webkit-scrollbar-thumb:hover {
       background: #D87A8A;
-    }
-
-    /* Soft floral pattern overlay */
-    .floral-bg {
-      background-image: radial-gradient(#F3D5DC 0.75px, transparent 0.75px);
-      background-size: 20px 20px;
     }
 
     @keyframes fadeIn {
@@ -100,7 +93,6 @@
   <!-- Main Header -->
   <header class="sticky top-0 z-30 bg-[#FFF9F7]/95 backdrop-blur-md border-b border-[#F1DCE0] shadow-xs">
     <div class="max-w-6xl mx-auto px-4 py-3 sm:py-4 relative">
-      <!-- Subtle Floral SVG Line Art Left -->
       <svg class="hidden md:block absolute left-2 top-1 w-16 h-16 text-roseaccent/25 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
         <path d="M15,85 C25,55 45,35 80,20" stroke-linecap="round"/>
         <path d="M42,48 C32,35 42,20 55,28 C62,18 76,26 68,38 C80,42 74,56 60,52 C56,64 40,60 42,48 Z"/>
@@ -113,7 +105,6 @@
         <div class="flex items-center justify-between">
           <div onclick="switchTab('albums')" class="cursor-pointer flex items-center gap-3 group">
             <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#FCE8EC] to-[#F5E6DF] border border-[#EBC7CE] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-              <!-- Orchid & Rose Line Art Icon -->
               <svg class="w-7 h-7 text-rosedark" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M32 54V28" stroke-linecap="round"/>
                 <path d="M32 42C24 42 18 37 18 31C24 31 29 35 32 42Z" stroke-linejoin="round"/>
@@ -167,19 +158,14 @@
   <!-- Main Content Wrapper -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-7">
 
-    <!-- Wholesale Policy & Bank Info Accordion Card (Always accessible, collapsible) -->
+    <!-- Wholesale Policy & Bank Info Accordion Card -->
     <section class="mb-6 bg-gradient-to-r from-[#FCE8EC]/80 via-[#FFF4F2] to-[#F5E6DF]/80 border border-[#EED3D8] rounded-3xl p-4 sm:p-5 shadow-2xs relative overflow-hidden">
-      <!-- Corner Floral Line-art -->
       <svg class="absolute -right-4 -bottom-4 w-28 h-28 text-roseaccent/15 pointer-events-none" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5">
         <circle cx="50" cy="50" r="10"/>
         <path d="M50 40 C42 22 58 22 50 40 Z"/>
         <path d="M50 60 C42 78 58 78 50 60 Z"/>
         <path d="M40 50 C22 42 22 58 40 50 Z"/>
         <path d="M60 50 C78 42 78 58 60 50 Z"/>
-        <path d="M43 43 C28 28 38 20 43 43 Z"/>
-        <path d="M57 57 C72 72 62 80 57 57 Z"/>
-        <path d="M57 43 C72 28 80 38 57 43 Z"/>
-        <path d="M43 57 C28 72 20 62 43 57 Z"/>
       </svg>
 
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -196,7 +182,6 @@
       </div>
 
       <div id="policyContent" class="mt-4 pt-3.5 border-t border-[#EED3D8]/80 grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
-        <!-- Rule 1 -->
         <div class="bg-white/75 rounded-2xl p-3.5 border border-[#F2DCE0]">
           <div class="font-bold text-rosedark mb-1 flex items-center gap-1.5">
             <span>🌷</span>
@@ -207,7 +192,6 @@
           </p>
         </div>
 
-        <!-- Rule 2 -->
         <div class="bg-white/75 rounded-2xl p-3.5 border border-[#F2DCE0]">
           <div class="font-bold text-rosedark mb-1 flex items-center gap-1.5">
             <span>🦋</span>
@@ -218,7 +202,6 @@
           </p>
         </div>
 
-        <!-- Bank & Contact -->
         <div class="bg-white/85 rounded-2xl p-3.5 border border-[#EBC7CE] flex flex-col justify-between">
           <div>
             <div class="font-bold text-cocoa mb-1 flex items-center gap-1.5">
@@ -348,7 +331,6 @@
     <!-- PAGE 1: ALBUM PHÂN LOẠI TỪNG MỤC HOA (DEFAULT HOME VIEW)              -->
     <!-- ===================================================================== -->
     <section id="pageAlbums" class="animate-fade">
-      <!-- Quick Search Bar -->
       <div class="mb-6">
         <div class="relative max-w-2xl mx-auto">
           <span class="absolute left-4 top-1/2 -translate-y-1/2 text-cocoalight text-base">🔍</span>
@@ -368,7 +350,6 @@
         </div>
       </div>
 
-      <!-- Section Heading -->
       <div class="flex items-end justify-between mb-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-roseaccent">Danh Mục Cửa Hàng</span>
@@ -380,12 +361,8 @@
         </button>
       </div>
 
-      <!-- 6 Flower Album Cards Grid -->
-      <div id="albumsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- Rendered dynamically by JS -->
-      </div>
+      <div id="albumsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
 
-      <!-- Selected Album Filtered Feed Preview (Shows right below when user clicks an album) -->
       <div id="selectedAlbumSection" class="hidden mt-8 pt-6 border-t border-[#EED3D8] animate-fade">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div>
@@ -410,7 +387,6 @@
           <h2 class="font-display text-2xl sm:text-3xl font-bold text-cocoa">Tất Cả Bài Đăng Theo Ngày</h2>
         </div>
 
-        <!-- Search & Filter Bar -->
         <div class="flex flex-col sm:flex-row gap-2.5 w-full md:w-auto">
           <div class="relative flex-1 sm:w-64">
             <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-cocoalight text-sm">🔍</span>
@@ -438,15 +414,12 @@
         </div>
       </div>
 
-      <!-- Feed Posts Container -->
-      <div id="feedPostsContainer" class="max-w-3xl mx-auto space-y-6">
-        <!-- Rendered dynamically by JS -->
-      </div>
+      <div id="feedPostsContainer" class="max-w-3xl mx-auto space-y-6"></div>
     </section>
 
   </main>
 
-  <!-- Floating Quick Contact Buttons (Zalo, Phone, TikTok, Facebook) -->
+  <!-- Floating Quick Contact Buttons -->
   <div class="fixed bottom-4 right-4 z-30 flex flex-col gap-2.5">
     <a
       href="https://zalo.me/0988136346"
@@ -470,7 +443,6 @@
   <footer class="mt-12 bg-gradient-to-b from-[#FCE8EC]/60 to-[#F5E6DF] border-t border-[#EED3D8] text-cocoa">
     <div class="max-w-6xl mx-auto px-4 py-8 sm:py-10">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b border-[#E5C6CD]">
-        <!-- Brand Info -->
         <div>
           <h3 class="font-display text-2xl font-bold text-cocoa">Hoa Lụa Khánh Huyền</h3>
           <p class="text-xs sm:text-sm text-cocoalight mt-2 leading-relaxed">
@@ -478,7 +450,6 @@
           </p>
         </div>
 
-        <!-- Contact & Social Links -->
         <div>
           <h4 class="font-bold text-sm uppercase tracking-wider text-rosedark mb-2.5">Liên Hệ & Mạng Xã Hội</h4>
           <ul class="space-y-2 text-xs sm:text-sm">
@@ -503,7 +474,6 @@
           </ul>
         </div>
 
-        <!-- Bank Info -->
         <div>
           <h4 class="font-bold text-sm uppercase tracking-wider text-rosedark mb-2.5">Thông Tin Thanh Toán</h4>
           <div class="bg-white/80 rounded-2xl p-3.5 border border-[#EBC7CE]">
@@ -525,9 +495,7 @@
     </div>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL: OWNER LOGIN                                                    -->
-  <!-- ===================================================================== -->
+  <!-- MODAL: OWNER LOGIN -->
   <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-[#FFF9F7] border border-[#EBC7CE] rounded-3xl max-w-md w-full p-6 shadow-xl animate-fade">
       <div class="flex items-center justify-between mb-4">
@@ -584,9 +552,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL: CUSTOM CONFIRM DELETE                                          -->
-  <!-- ===================================================================== -->
+  <!-- MODAL: CUSTOM CONFIRM DELETE -->
   <div id="confirmDeleteModal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white border border-[#EBC7CE] rounded-3xl max-w-sm w-full p-6 shadow-xl animate-fade text-center">
       <div class="w-12 h-12 rounded-full bg-red-50 text-red-500 flex items-center justify-center text-xl mx-auto mb-3">
@@ -607,9 +573,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL: FULLSCREEN IMAGE LIGHTBOX GALLERY (1 - 30 IMAGES)              -->
-  <!-- ===================================================================== -->
+  <!-- MODAL: FULLSCREEN IMAGE LIGHTBOX GALLERY (1 - 30 IMAGES) -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 flex flex-col justify-between p-3 sm:p-6">
     <div class="flex items-center justify-between text-white">
       <span id="lightboxCounter" class="text-xs sm:text-sm font-semibold bg-white/15 px-3 py-1 rounded-full">
@@ -638,18 +602,15 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- FIREBASE & APPLICATION LOGIC                                          -->
+  <!-- STANDALONE STORAGE & APPLICATION LOGIC (HOẠT ĐỘNG TRỰC TIẾP TRÊN WEB) -->
   <!-- ===================================================================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, doc, setDoc, getDocs, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    // Fixed Owner Credentials as requested
+  <script>
     const OWNER_EMAIL = "caokahuien00@gmail.com";
     const OWNER_PASS = "Caohuyen123@";
+    const DB_NAME = "HoaLuaKhanhHuyenDB";
+    const STORE_NAME = "flower_posts";
+    const DB_VERSION = 1;
 
-    // 6 Exact Flower Categories
     const FLOWER_CATEGORIES = [
       {
         id: "cat-1",
@@ -729,24 +690,62 @@
       }
     ];
 
-    // State Management
     let allPosts = [];
     let isOwnerLoggedIn = false;
     let currentTab = "albums";
     let selectedAlbumName = null;
-    let composerImages = []; // Array of compressed Data URLs (1 to 30)
+    let composerImages = [];
     let pendingDeletePostId = null;
     let lightboxImages = [];
     let lightboxCurrentIdx = 0;
 
-    // Firebase Setup
-    const appId = typeof __app_id !== "undefined" ? __app_id : "hoa-lua-khanh-huyen";
-    const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
-    let db = null;
-    let auth = null;
-    let currentFirebaseUser = null;
+    function openLocalDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, DB_VERSION);
+        request.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        request.onsuccess = (e) => resolve(e.target.result);
+        request.onerror = (e) => reject(e.target.error);
+      });
+    }
 
-    // Generate clean SVG flower illustration data URL for initial sample posts
+    async function getAllLocalPosts() {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveLocalPost(postObj) {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.put(postObj);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteLocalPost(postId) {
+      const db = await openLocalDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        const req = store.delete(postId);
+        req.onsuccess = () => resolve();
+        req.onerror = () => reject(req.error);
+      });
+    }
+
     function createSampleFlowerSvgDataUrl(title, bgHex, accentHex) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
         <defs>
@@ -770,207 +769,80 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    // Seed initial sample posts if database is empty so shop looks ready immediately
-    async function seedInitialPostsIfEmpty() {
-      if (!db || !currentFirebaseUser) return;
+    async function initStorageAndLoadPosts() {
       try {
-        const postsCol = collection(db, "artifacts", appId, "public", "data", "flower_posts");
-        const snap = await getDocs(postsCol);
-        if (!snap.empty) return;
-
-        const now = Date.now();
-        const samples = [
-          {
-            id: "sample-1",
-            category: "Hoa Lan Hồ Điệp",
-            price: "38.000đ / cành (Sỉ từ 50 cành ib giá tốt)",
-            caption: "🌸 Lan Hồ Điệp cao su loại 1 cánh dày mịn như thật, độ rủ tự nhiên cực sang.\n✨ Đủ bảng màu: Trắng lưỡi đỏ, Vàng chanh, Hồng phấn, Tím đột biến.\n📌 Quy định: Dưới 50 cành tính lẻ, từ 50 cành trở lên tính giá sỉ — lấy càng nhiều giá càng rẻ!",
-            images: [createSampleFlowerSvgDataUrl("Hoa Lan Hồ Điệp Cao Su", "#FCE8EC", "#D87A8A")],
-            createdAt: now - 1000 * 60 * 10
-          },
-          {
-            id: "sample-2",
-            category: "Hoa Lụa Các Loại",
-            price: "25.000đ / cành (Sỉ từ 5 cành/loại)",
-            caption: "🌹 Hoa Hồng Lụa Nhung & Mẫu Đơn cao cấp nhiều lớp cánh bồng bềnh.\n💐 Màu hồng pastel, kem bơ, đỏ rượu vang chuẩn tone Hàn Quốc.\n📦 Sỉ từ 5 cành/loại (trừ mã cắt mẫu lấy lẻ từ 1 cành).",
-            images: [createSampleFlowerSvgDataUrl("Hoa Hồng & Mẫu Đơn Lụa", "#F8E1E7", "#C86477")],
-            createdAt: now - 1000 * 60 * 60 * 2
-          },
-          {
-            id: "sample-3",
-            category: "Hoa , Lá Set Theo Tone Đám Cưới",
-            price: "450.000đ / set phối sẵn",
-            caption: "💍 Set Hoa & Lá phối sẵn theo tone Trắng - Hồng Kem - Cam Đào chuyên trang trí cổng cưới, bàn gia tiên, backdrop sự kiện.\n✨ Tiết kiệm thời gian phối màu, lên form cực kỳ sang trọng.",
-            images: [createSampleFlowerSvgDataUrl("Set Hoa Tone Cưới & Sự Kiện", "#F5E6DF", "#B85B6B")],
-            createdAt: now - 1000 * 60 * 60 * 5
-          },
-          {
-            id: "sample-4",
-            category: "Hoá , Lá Lên Bó",
-            price: "120.000đ / bó",
-            caption: "💐 Các dòng hoa cành & hoa phối sẵn chuyên lên bó tặng sinh nhật, lễ tốt nghiệp, khai trương.\n🎀 Cánh hoa giữ form bền đẹp mãi với thời gian.",
-            images: [createSampleFlowerSvgDataUrl("Hoa & Lá Chuyên Lên Bó", "#FCE8EC", "#D87A8A")],
-            createdAt: now - 1000 * 60 * 60 * 24
-          },
-          {
-            id: "sample-5",
-            category: "Hoa , Lá , Cành Lên Chậu , Giỏ , Bình",
-            price: "65.000đ / cành dài",
-            caption: "🏺 Cành hoa mộc lan, đào đông, tuyết mai lụa dáng cao chuyên cắm bình gốm, giỏ mây decor phòng khách & spa.",
-            images: [createSampleFlowerSvgDataUrl("Hoa Cành Cắm Bình & Giỏ", "#F5E6DF", "#B85B6B")],
-            createdAt: now - 1000 * 60 * 60 * 48
-          },
-          {
-            id: "sample-6",
-            category: "Các Loại Lá Điểm",
-            price: "15.000đ / cành (Sỉ từ 5 cành)",
-            caption: "🌿 Lá bạc, lá khuynh diệp, lá táo, dương xỉ phủ phấn tự nhiên giúp bó hoa & bình hoa thêm mềm mại, có chiều sâu.",
-            images: [createSampleFlowerSvgDataUrl("Các Loại Lá Điểm Trang Trí", "#F2ECE7", "#7A8B74")],
-            createdAt: now - 1000 * 60 * 60 * 72
-          }
-        ];
-
-        for (const item of samples) {
-          await savePostToFirestore(item);
-        }
-      } catch (err) {
-        console.error("Seed sample error:", err);
-      }
-    }
-
-    // Save post along with image chunks (handles up to 30 images safely past Firestore 1MB doc limit)
-    async function savePostToFirestore(postObj) {
-      if (!db || !currentFirebaseUser) {
-        throw new Error("Chưa kết nối được cơ sở dữ liệu.");
-      }
-      const postId = postObj.id;
-      const images = postObj.images || [];
-      // Split images into chunks of 3 per sub-document so each document stays well below 1MB
-      const chunkSize = 3;
-      const chunks = [];
-      for (let i = 0; i < images.length; i += chunkSize) {
-        chunks.push(images.slice(i, i + chunkSize));
-      }
-
-      const mainDocRef = doc(db, "artifacts", appId, "public", "data", "flower_posts", postId);
-      await setDoc(mainDocRef, {
-        id: postId,
-        category: postObj.category,
-        price: postObj.price,
-        caption: postObj.caption,
-        createdAt: postObj.createdAt,
-        updatedAt: Date.now(),
-        imageCount: images.length,
-        chunkCount: chunks.length,
-        coverImage: images[0] || ""
-      });
-
-      // Save each image chunk
-      for (let idx = 0; idx < chunks.length; idx++) {
-        const chunkDocRef = doc(db, "artifacts", appId, "public", "data", "flower_post_images", `${postId}_chunk_${idx}`);
-        await setDoc(chunkDocRef, {
-          postId: postId,
-          chunkIndex: idx,
-          images: JSON.stringify(chunks[idx])
-        });
-      }
-    }
-
-    // Load all images for posts from chunks
-    async function hydratePostsWithImages(rawPosts) {
-      if (!db || !currentFirebaseUser) return rawPosts;
-      try {
-        const chunksCol = collection(db, "artifacts", appId, "public", "data", "flower_post_images");
-        const chunkSnap = await getDocs(chunksCol);
-        const chunkMap = {};
-
-        chunkSnap.forEach((d) => {
-          const data = d.data();
-          if (!chunkMap[data.postId]) chunkMap[data.postId] = [];
-          let parsed = [];
-          try {
-            parsed = JSON.parse(data.images || "[]");
-          } catch (e) {
-            parsed = [];
-          }
-          chunkMap[data.postId].push({
-            index: data.chunkIndex || 0,
-            images: parsed
-          });
-        });
-
-        return rawPosts.map((post) => {
-          const postChunks = chunkMap[post.id];
-          if (postChunks && postChunks.length > 0) {
-            postChunks.sort((a, b) => a.index - b.index);
-            const merged = postChunks.flatMap((c) => c.images);
-            return { ...post, images: merged };
-          }
-          return { ...post, images: post.coverImage ? [post.coverImage] : [] };
-        });
-      } catch (err) {
-        console.error("Hydrate images error:", err);
-        return rawPosts.map((p) => ({ ...p, images: p.coverImage ? [p.coverImage] : [] }));
-      }
-    }
-
-    // Initialize Firebase Auth & Real-time Listener
-    async function initFirebase() {
-      if (!firebaseConfig) {
-        showToast("Không tìm thấy cấu hình máy chủ dữ liệu.");
-        return;
-      }
-      try {
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-
-        onAuthStateChanged(auth, async (user) => {
-          if (!user) return;
-          currentFirebaseUser = user;
-
-          await seedInitialPostsIfEmpty();
-
-          const postsCol = collection(db, "artifacts", appId, "public", "data", "flower_posts");
-          onSnapshot(
-            postsCol,
-            async (snapshot) => {
-              const rawList = [];
-              snapshot.forEach((docSnap) => {
-                rawList.push(docSnap.data());
-              });
-              // Sort newest first in memory (Rule 2)
-              rawList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-              allPosts = await hydratePostsWithImages(rawList);
-              renderAlbumsGrid();
-              renderFeedPosts();
-              if (selectedAlbumName) {
-                renderSelectedAlbumPosts();
-              }
+        let posts = await getAllLocalPosts();
+        if (posts.length === 0 && !localStorage.getItem("hlkh_seeded")) {
+          const now = Date.now();
+          const samples = [
+            {
+              id: "sample-1",
+              category: "Hoa Lan Hồ Điệp",
+              price: "38.000đ / cành (Sỉ từ 50 cành ib giá tốt)",
+              caption: "🌸 Lan Hồ Điệp cao su loại 1 cánh dày mịn như thật, độ rủ tự nhiên cực sang.\n✨ Đủ bảng màu: Trắng lưỡi đỏ, Vàng chanh, Hồng phấn, Tím đột biến.\n📌 Quy định: Dưới 50 cành tính lẻ, từ 50 cành trở lên tính giá sỉ — lấy càng nhiều giá càng rẻ!",
+              images: [createSampleFlowerSvgDataUrl("Hoa Lan Hồ Điệp Cao Su", "#FCE8EC", "#D87A8A")],
+              createdAt: now - 1000 * 60 * 10
             },
-            (error) => {
-              console.error("Firestore listener error:", error);
-              showToast("Lỗi tải dữ liệu bài đăng.");
+            {
+              id: "sample-2",
+              category: "Hoa Lụa Các Loại",
+              price: "25.000đ / cành (Sỉ từ 5 cành/loại)",
+              caption: "🌹 Hoa Hồng Lụa Nhung & Mẫu Đơn cao cấp nhiều lớp cánh bồng bềnh.\n💐 Màu hồng pastel, kem bơ, đỏ rượu vang chuẩn tone Hàn Quốc.\n📦 Sỉ từ 5 cành/loại (trừ mã cắt mẫu lấy lẻ từ 1 cành).",
+              images: [createSampleFlowerSvgDataUrl("Hoa Hồng & Mẫu Đơn Lụa", "#F8E1E7", "#C86477")],
+              createdAt: now - 1000 * 60 * 60 * 2
+            },
+            {
+              id: "sample-3",
+              category: "Hoa , Lá Set Theo Tone Đám Cưới",
+              price: "450.000đ / set phối sẵn",
+              caption: "💍 Set Hoa & Lá phối sẵn theo tone Trắng - Hồng Kem - Cam Đào chuyên trang trí cổng cưới, bàn gia tiên, backdrop sự kiện.\n✨ Tiết kiệm thời gian phối màu, lên form cực kỳ sang trọng.",
+              images: [createSampleFlowerSvgDataUrl("Set Hoa Tone Cưới & Sự Kiện", "#F5E6DF", "#B85B6B")],
+              createdAt: now - 1000 * 60 * 60 * 5
+            },
+            {
+              id: "sample-4",
+              category: "Hoá , Lá Lên Bó",
+              price: "120.000đ / bó",
+              caption: "💐 Các dòng hoa cành & hoa phối sẵn chuyên lên bó tặng sinh nhật, lễ tốt nghiệp, khai trương.\n🎀 Cánh hoa giữ form bền đẹp mãi với thời gian.",
+              images: [createSampleFlowerSvgDataUrl("Hoa & Lá Chuyên Lên Bó", "#FCE8EC", "#D87A8A")],
+              createdAt: now - 1000 * 60 * 60 * 24
+            },
+            {
+              id: "sample-5",
+              category: "Hoa , Lá , Cành Lên Chậu , Giỏ , Bình",
+              price: "65.000đ / cành dài",
+              caption: "🏺 Cành hoa mộc lan, đào đông, tuyết mai lụa dáng cao chuyên cắm bình gốm, giỏ mây decor phòng khách & spa.",
+              images: [createSampleFlowerSvgDataUrl("Hoa Cành Cắm Bình & Giỏ", "#F5E6DF", "#B85B6B")],
+              createdAt: now - 1000 * 60 * 60 * 48
+            },
+            {
+              id: "sample-6",
+              category: "Các Loại Lá Điểm",
+              price: "15.000đ / cành (Sỉ từ 5 cành)",
+              caption: "🌿 Lá bạc, lá khuynh diệp, lá táo, dương xỉ phủ phấn tự nhiên giúp bó hoa & bình hoa thêm mềm mại, có chiều sâu.",
+              images: [createSampleFlowerSvgDataUrl("Các Loại Lá Điểm Trang Trí", "#F2ECE7", "#7A8B74")],
+              createdAt: now - 1000 * 60 * 60 * 72
             }
-          );
-        });
+          ];
+          for (const item of samples) {
+            await saveLocalPost(item);
+          }
+          localStorage.setItem("hlkh_seeded", "1");
+          posts = samples;
+        }
+        posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        allPosts = posts;
       } catch (err) {
-        console.error("Firebase init error:", err);
+        console.error("Load posts error:", err);
       }
+      renderAlbumsGrid();
+      renderFeedPosts();
+      if (selectedAlbumName) renderSelectedAlbumPosts();
     }
 
-    // =========================================================================
-    // OWNER AUTHENTICATION (Strict check for caokahuien00@gmail.com)
-    // =========================================================================
+    // OWNER AUTHENTICATION
     function restoreOwnerSession() {
-      // Use sessionStorage / in-memory flag (avoiding localStorage per rules)
-      if (window.__ownerAuthenticated === true) {
+      if (localStorage.getItem("hlkh_owner_logged_in") === "true") {
         isOwnerLoggedIn = true;
       }
       updateAuthUI();
@@ -978,7 +850,6 @@
 
     window.handleAuthButtonClick = function () {
       if (isOwnerLoggedIn) {
-        // Scroll smoothly to composer
         const composer = document.getElementById("adminComposerSection");
         composer.classList.remove("hidden");
         composer.scrollIntoView({ behavior: "smooth" });
@@ -1005,7 +876,7 @@
 
       if (email === OWNER_EMAIL.toLowerCase() && pass === OWNER_PASS) {
         isOwnerLoggedIn = true;
-        window.__ownerAuthenticated = true;
+        localStorage.setItem("hlkh_owner_logged_in", "true");
         errBox.classList.add("hidden");
         closeLoginModal();
         updateAuthUI();
@@ -1021,7 +892,7 @@
 
     window.logoutOwner = function () {
       isOwnerLoggedIn = false;
-      window.__ownerAuthenticated = false;
+      localStorage.removeItem("hlkh_owner_logged_in");
       resetComposer();
       updateAuthUI();
       renderAlbumsGrid();
@@ -1052,9 +923,7 @@
       }
     }
 
-    // =========================================================================
     // IMAGE COMPRESSION & MULTI-UPLOAD (1 TO 30 IMAGES)
-    // =========================================================================
     function compressImageFile(file, maxDim = 960, quality = 0.72) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1146,9 +1015,7 @@
         .join("");
     }
 
-    // =========================================================================
     // CREATE, EDIT, DELETE POSTS
-    // =========================================================================
     window.handlePostSubmit = async function (e) {
       e.preventDefault();
       if (!isOwnerLoggedIn) {
@@ -1178,10 +1045,12 @@
           price,
           caption,
           images: [...composerImages],
-          createdAt: existingPost ? existingPost.createdAt : Date.now()
+          createdAt: existingPost ? existingPost.createdAt : Date.now(),
+          updatedAt: Date.now()
         };
 
-        await savePostToFirestore(postObj);
+        await saveLocalPost(postObj);
+        await initStorageAndLoadPosts();
         resetComposer();
         showToast(editingId ? "✅ Đã cập nhật bài đăng thành công!" : "🌸 Đã đăng sản phẩm mới lên cửa hàng!");
       } catch (err) {
@@ -1236,15 +1105,12 @@
     };
 
     window.confirmDeletePost = async function () {
-      if (!pendingDeletePostId || !db || !currentFirebaseUser) return;
+      if (!pendingDeletePostId) return;
       const targetId = pendingDeletePostId;
       closeDeleteModal();
       try {
-        await deleteDoc(doc(db, "artifacts", appId, "public", "data", "flower_posts", targetId));
-        // Clean up chunks
-        for (let i = 0; i < 12; i++) {
-          deleteDoc(doc(db, "artifacts", appId, "public", "data", "flower_post_images", `${targetId}_chunk_${i}`)).catch(() => {});
-        }
+        await deleteLocalPost(targetId);
+        await initStorageAndLoadPosts();
         showToast("🗑️ Đã xóa bài đăng!");
       } catch (err) {
         console.error("Delete post error:", err);
@@ -1252,9 +1118,7 @@
       }
     };
 
-    // =========================================================================
-    // NAVIGATION & RENDERING (PAGE 1: ALBUMS & PAGE 2: CHRONOLOGICAL FEED)
-    // =========================================================================
+    // NAVIGATION & RENDERING
     window.switchTab = function (tabName) {
       currentTab = tabName;
       const pageAlbums = document.getElementById("pageAlbums");
@@ -1277,7 +1141,6 @@
     };
 
     window.handleHomeSearch = function (val) {
-      // Live sync search box with Page 2 search box
       document.getElementById("feedSearchInput").value = val;
     };
 
@@ -1301,7 +1164,6 @@
             class="group cursor-pointer rounded-3xl bg-white border ${isSelected ? "border-roseaccent ring-2 ring-roseaccent/30" : "border-[#EED3D8]"} overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
-              <!-- Album Cover Preview -->
               <div class="relative h-44 bg-gradient-to-br from-[#FCE8EC] via-[#FFF4F2] to-[#F5E6DF] overflow-hidden flex items-center justify-center">
                 ${
                   latestCover
@@ -1317,7 +1179,6 @@
                 </span>
               </div>
 
-              <!-- Album Title & Subtitle -->
               <div class="p-4">
                 <div class="flex items-start gap-2.5">
                   <div class="shrink-0 mt-0.5">${cat.svg}</div>
@@ -1401,7 +1262,6 @@
       container.innerHTML = filtered.map(buildPostCardHtml).join("");
     };
 
-    // Format Date & Time in Vietnamese (Ngày/Tháng/Năm)
     function formatVietnameseDate(timestamp) {
       if (!timestamp) return "Vừa xong";
       const d = new Date(timestamp);
@@ -1413,7 +1273,6 @@
       return `Ngày ${day}/${month}/${year} lúc ${hours}:${mins}`;
     }
 
-    // Build Facebook-style Multi-Image Grid (1 to 30 images)
     function buildFacebookImageGrid(postId, images) {
       const count = images.length;
       if (count === 0) return "";
@@ -1458,7 +1317,6 @@
         `;
       }
 
-      // 4 or more images (up to 30): Show 4 tiles + "+X ảnh" overlay on the 4th tile
       const extraCount = count - 4;
       return `
         <div class="grid grid-cols-2 gap-1 bg-white">
@@ -1498,7 +1356,6 @@
 
       return `
         <article class="bg-white border border-[#EED3D8] rounded-3xl overflow-hidden shadow-2xs hover:shadow-sm transition-shadow">
-          <!-- Post Header -->
           <div class="p-4 sm:p-5 pb-3 flex items-start justify-between gap-3">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blush to-beige border border-[#EBC7CE] flex items-center justify-center text-rosedark font-bold text-sm shrink-0">
@@ -1517,7 +1374,6 @@
               </div>
             </div>
 
-            <!-- Owner Edit/Delete Actions -->
             ${
               isOwnerLoggedIn
                 ? `<div class="flex items-center gap-1.5 shrink-0">
@@ -1540,7 +1396,6 @@
             }
           </div>
 
-          <!-- Price Badge & Caption -->
           <div class="px-4 sm:px-5 pb-4">
             <div class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-[#FCE8EC] to-[#F5E6DF] border border-[#EBC4CC] mb-3">
               <span class="text-xs font-semibold text-cocoalight">Giá bán:</span>
@@ -1550,10 +1405,8 @@
             <div class="text-sm text-cocoa leading-relaxed whitespace-pre-line">${escapeHtml(post.caption)}</div>
           </div>
 
-          <!-- Images Grid -->
           ${buildFacebookImageGrid(post.id, images)}
 
-          <!-- Order Action Footer -->
           <div class="px-4 sm:px-5 py-3 bg-[#FFF9F7] border-t border-[#F3E1E5] flex flex-wrap items-center justify-between gap-2">
             <button
               onclick="orderViaZalo('${post.id}')"
@@ -1574,9 +1427,7 @@
       `;
     }
 
-    // =========================================================================
-    // LIGHTBOX GALLERY FOR VIEWING ALL 1-30 IMAGES
-    // =========================================================================
+    // LIGHTBOX GALLERY
     window.openLightbox = function (postId, startIdx = 0) {
       const post = allPosts.find((p) => p.id === postId);
       if (!post || !post.images || post.images.length === 0) return;
@@ -1626,9 +1477,7 @@
         .join("");
     }
 
-    // =========================================================================
-    // UTILITIES: COPY BANK ACCOUNT, ORDER ZALO, TOGGLE POLICY, TOAST
-    // =========================================================================
+    // UTILITIES
     function copyTextFallback(text) {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -1675,7 +1524,6 @@
       }, 3000);
     };
 
-    // Keyboard navigation for Lightbox
     document.addEventListener("keydown", (e) => {
       const lb = document.getElementById("lightboxModal");
       if (lb.classList.contains("hidden")) return;
@@ -1684,11 +1532,9 @@
       if (e.key === "Escape") closeLightbox();
     });
 
-    // Boot Application
     window.addEventListener("load", () => {
       restoreOwnerSession();
-      renderAlbumsGrid();
-      initFirebase();
+      initStorageAndLoadPosts();
     });
   </script>
 </body>
