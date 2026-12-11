@@ -238,7 +238,7 @@
             </div>
             <div>
               <h3 class="font-bold text-base sm:text-lg text-cocoa" id="composerTitle">Đăng Bài Sản Phẩm Mới</h3>
-              <p class="text-xs text-cocoalight">Đăng ảnh (1–30 ảnh), nhập giá tiền & caption bán hàng</p>
+              <p class="text-xs text-cocoalight">Đăng ảnh (1–30 ảnh), nhập giá tiền & caption bán hàng (hỗ trợ xuất JSON để cập nhật lên GitHub cho mọi khách xem)</p>
             </div>
           </div>
           <div class="flex items-center gap-2">
@@ -314,14 +314,20 @@
           </div>
 
           <!-- Submit & Cancel Buttons -->
-          <div class="flex flex-wrap items-center justify-end gap-2.5 pt-2">
-            <button type="button" id="cancelEditBtn" onclick="resetComposer()" class="hidden px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold transition-colors">
-              Hủy chỉnh sửa
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+            <button type="button" onclick="copyPostsJson()" class="px-4 py-2.5 rounded-xl bg-blush hover:bg-roseaccent hover:text-white text-rosedark text-xs sm:text-sm font-semibold border border-[#EBC7CE] transition-colors">
+              📋 Sao chép mã posts.json
             </button>
-            <button type="submit" id="submitPostBtn" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-roseaccent to-rosedark hover:opacity-95 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
-              <span>🌸</span>
-              <span id="submitPostBtnText">Đăng Bài Lên Cửa Hàng</span>
-            </button>
+
+            <div class="flex flex-wrap items-center justify-end gap-2.5">
+              <button type="button" id="cancelEditBtn" onclick="resetComposer()" class="hidden px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 text-sm font-semibold transition-colors">
+                Hủy chỉnh sửa
+              </button>
+              <button type="submit" id="submitPostBtn" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-roseaccent to-rosedark hover:opacity-95 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                <span>🌸</span>
+                <span id="submitPostBtnText">Đăng Bài Lên Cửa Hàng</span>
+              </button>
+            </div>
           </div>
         </form>
       </div>
@@ -602,7 +608,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- STANDALONE STORAGE & APPLICATION LOGIC (HOẠT ĐỘNG TRỰC TIẾP TRÊN WEB) -->
+  <!-- POSTS.JSON LOADER + LOCAL STORAGE & APPLICATION LOGIC                -->
   <!-- ===================================================================== -->
   <script>
     const OWNER_EMAIL = "caokahuien00@gmail.com";
@@ -610,6 +616,7 @@
     const DB_NAME = "HoaLuaKhanhHuyenDB";
     const STORE_NAME = "flower_posts";
     const DB_VERSION = 1;
+    const POSTS_JSON_URL = "./posts.json";
 
     const FLOWER_CATEGORIES = [
       {
@@ -746,95 +753,41 @@
       });
     }
 
-    function createSampleFlowerSvgDataUrl(title, bgHex, accentHex) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bgHex}"/>
-            <stop offset="100%" stop-color="#FFF9F7"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="800" fill="url(#g)"/>
-        <circle cx="400" cy="340" r="170" fill="none" stroke="${accentHex}" stroke-width="2" stroke-dasharray="6 6" opacity="0.5"/>
-        <g transform="translate(400,340)" fill="none" stroke="${accentHex}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M0 220 V 30"/>
-          <path d="M0 150 C -75 150, -110 100, -110 55 C -60 55, -20 90, 0 150 Z" fill="${accentHex}" fill-opacity="0.1"/>
-          <path d="M0 120 C 75 120, 110 70, 110 25 C 60 25, 20 60, 0 120 Z" fill="${accentHex}" fill-opacity="0.1"/>
-          <path d="M0 30 C -80 30, -115 -35, -70 -80 C -35 -105, 0 -65, 0 -30 C 0 -65, 35 -105, 70 -80 C 115 -35, 80 30, 0 30 Z" fill="${accentHex}" fill-opacity="0.16"/>
-          <circle cx="0" cy="-15" r="18" fill="${accentHex}"/>
-        </g>
-        <text x="400" y="630" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#4A3538">${title}</text>
-        <text x="400" y="675" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#7A6064">Hoa Lụa Khánh Huyền • 0988.136.346</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    async function fetchRemotePostsJson() {
+      try {
+        const res = await fetch(`${POSTS_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return [];
+        const data = await res.json();
+        return Array.isArray(data) ? data : [];
+      } catch (err) {
+        console.warn("Could not load posts.json:", err);
+        return [];
+      }
     }
 
     async function initStorageAndLoadPosts() {
       try {
-        let posts = await getAllLocalPosts();
-        if (posts.length === 0 && !localStorage.getItem("hlkh_seeded")) {
-          const now = Date.now();
-          const samples = [
-            {
-              id: "sample-1",
-              category: "Hoa Lan Hồ Điệp",
-              price: "38.000đ / cành (Sỉ từ 50 cành ib giá tốt)",
-              caption: "🌸 Lan Hồ Điệp cao su loại 1 cánh dày mịn như thật, độ rủ tự nhiên cực sang.\n✨ Đủ bảng màu: Trắng lưỡi đỏ, Vàng chanh, Hồng phấn, Tím đột biến.\n📌 Quy định: Dưới 50 cành tính lẻ, từ 50 cành trở lên tính giá sỉ — lấy càng nhiều giá càng rẻ!",
-              images: [createSampleFlowerSvgDataUrl("Hoa Lan Hồ Điệp Cao Su", "#FCE8EC", "#D87A8A")],
-              createdAt: now - 1000 * 60 * 10
-            },
-            {
-              id: "sample-2",
-              category: "Hoa Lụa Các Loại",
-              price: "25.000đ / cành (Sỉ từ 5 cành/loại)",
-              caption: "🌹 Hoa Hồng Lụa Nhung & Mẫu Đơn cao cấp nhiều lớp cánh bồng bềnh.\n💐 Màu hồng pastel, kem bơ, đỏ rượu vang chuẩn tone Hàn Quốc.\n📦 Sỉ từ 5 cành/loại (trừ mã cắt mẫu lấy lẻ từ 1 cành).",
-              images: [createSampleFlowerSvgDataUrl("Hoa Hồng & Mẫu Đơn Lụa", "#F8E1E7", "#C86477")],
-              createdAt: now - 1000 * 60 * 60 * 2
-            },
-            {
-              id: "sample-3",
-              category: "Hoa , Lá Set Theo Tone Đám Cưới",
-              price: "450.000đ / set phối sẵn",
-              caption: "💍 Set Hoa & Lá phối sẵn theo tone Trắng - Hồng Kem - Cam Đào chuyên trang trí cổng cưới, bàn gia tiên, backdrop sự kiện.\n✨ Tiết kiệm thời gian phối màu, lên form cực kỳ sang trọng.",
-              images: [createSampleFlowerSvgDataUrl("Set Hoa Tone Cưới & Sự Kiện", "#F5E6DF", "#B85B6B")],
-              createdAt: now - 1000 * 60 * 60 * 5
-            },
-            {
-              id: "sample-4",
-              category: "Hoá , Lá Lên Bó",
-              price: "120.000đ / bó",
-              caption: "💐 Các dòng hoa cành & hoa phối sẵn chuyên lên bó tặng sinh nhật, lễ tốt nghiệp, khai trương.\n🎀 Cánh hoa giữ form bền đẹp mãi với thời gian.",
-              images: [createSampleFlowerSvgDataUrl("Hoa & Lá Chuyên Lên Bó", "#FCE8EC", "#D87A8A")],
-              createdAt: now - 1000 * 60 * 60 * 24
-            },
-            {
-              id: "sample-5",
-              category: "Hoa , Lá , Cành Lên Chậu , Giỏ , Bình",
-              price: "65.000đ / cành dài",
-              caption: "🏺 Cành hoa mộc lan, đào đông, tuyết mai lụa dáng cao chuyên cắm bình gốm, giỏ mây decor phòng khách & spa.",
-              images: [createSampleFlowerSvgDataUrl("Hoa Cành Cắm Bình & Giỏ", "#F5E6DF", "#B85B6B")],
-              createdAt: now - 1000 * 60 * 60 * 48
-            },
-            {
-              id: "sample-6",
-              category: "Các Loại Lá Điểm",
-              price: "15.000đ / cành (Sỉ từ 5 cành)",
-              caption: "🌿 Lá bạc, lá khuynh diệp, lá táo, dương xỉ phủ phấn tự nhiên giúp bó hoa & bình hoa thêm mềm mại, có chiều sâu.",
-              images: [createSampleFlowerSvgDataUrl("Các Loại Lá Điểm Trang Trí", "#F2ECE7", "#7A8B74")],
-              createdAt: now - 1000 * 60 * 60 * 72
-            }
-          ];
-          for (const item of samples) {
-            await saveLocalPost(item);
-          }
-          localStorage.setItem("hlkh_seeded", "1");
-          posts = samples;
+        const [remotePosts, localPosts] = await Promise.all([
+          fetchRemotePostsJson(),
+          getAllLocalPosts()
+        ]);
+
+        const mergedMap = new Map();
+        for (const p of remotePosts) {
+          if (p && p.id) mergedMap.set(p.id, { ...p, images: Array.isArray(p.images) ? p.images : [] });
         }
-        posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        allPosts = posts;
+        for (const p of localPosts) {
+          if (p && p.id) mergedMap.set(p.id, { ...p, images: Array.isArray(p.images) ? p.images : [] });
+        }
+
+        const merged = Array.from(mergedMap.values());
+        merged.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        allPosts = merged;
       } catch (err) {
         console.error("Load posts error:", err);
+        allPosts = [];
       }
+
       renderAlbumsGrid();
       renderFeedPosts();
       if (selectedAlbumName) renderSelectedAlbumPosts();
@@ -1052,7 +1005,7 @@
         await saveLocalPost(postObj);
         await initStorageAndLoadPosts();
         resetComposer();
-        showToast(editingId ? "✅ Đã cập nhật bài đăng thành công!" : "🌸 Đã đăng sản phẩm mới lên cửa hàng!");
+        showToast(editingId ? "✅ Đã cập nhật bài đăng!" : "🌸 Đã thêm bài! Bấm 'Sao chép mã posts.json' để dán lên GitHub cho khách xem.");
       } catch (err) {
         console.error("Save post error:", err);
         showToast("Có lỗi khi lưu bài đăng, vui lòng thử lại!");
@@ -1060,6 +1013,12 @@
         submitBtn.disabled = false;
         submitText.textContent = "Đăng Bài Lên Cửa Hàng";
       }
+    };
+
+    window.copyPostsJson = function () {
+      const jsonText = JSON.stringify(allPosts, null, 2);
+      copyTextFallback(jsonText);
+      showToast("📋 Đã sao chép toàn bộ danh sách bài đăng dạng JSON! Dán vào file posts.json trên GitHub nhé.");
     };
 
     window.startEditPost = function (postId) {
